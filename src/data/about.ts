@@ -14,7 +14,7 @@ export const aboutContent = {
   eyebrow: "About",
   name: "Syed Muzammil Shah Kazmi",
   brand: "Buzz Studio",
-  location: "Lefke, Cyprus",
+  location: "Working worldwide",
   headline: "Creative producer behind the lens — and the pipeline.",
   lead:
     "I am a Creative Producer working across cinematography, commercial photography, editing, and color — with the same eye for craft that I bring as a Software Engineer and Graphic Designer.",

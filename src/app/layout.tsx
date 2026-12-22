@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: `${siteConfig.fullName} — ${siteConfig.tagline}`,
     description: siteConfig.description,
     siteName: siteConfig.fullName,
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: siteConfig.fullName }],
+    images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: siteConfig.fullName }],
   },
   // Title, text and picture come from openGraph, so each page shows its own.
   twitter: { card: "summary_large_image" },

@@ -7,7 +7,7 @@ export const projects: Project[] = [
     client: "Artist Shawn X",
     category: "Music Video",
     roles: ["Creative Director", "Cinematographer", "Editor", "Colorist"],
-    year: 2022,
+    year: 2026,
     synopsis:
       "A multi-stage content rollout for independent artist Shawn X — an original cinematic music video followed by an 8-video promotional bundle.",
     description:
@@ -21,7 +21,6 @@ export const projects: Project[] = [
       deliverable: "Music Video + 8-Video Promotional Bundle + Monthly Retainer",
       gear: ["Sony A7 IV", "50mm Prime Lens", "Electronic Gimbal", "Wireless Lavalier Audio"],
       postTools: ["DaVinci Resolve", "CapCut", "Adobe Lightroom"],
-      location: "Lefke, Cyprus",
       duration: "Ongoing Monthly Contract",
     },
     roleCallout: "Full Pipeline: Scripted, Directed, Shot, Edited & Color Graded",
@@ -45,7 +44,7 @@ export const projects: Project[] = [
     client: "Raccoon Restaurant",
     category: "Food & Beverage",
     roles: ["Creative Director", "Cinematographer", "Editor", "Colorist", "Photographer"],
-    year: 2023,
+    year: 2026,
     synopsis:
       "A multi-tiered menu production campaign pairing cinematic reels with macro food photography.",
     description:
@@ -59,7 +58,6 @@ export const projects: Project[] = [
       deliverable: "Multi-Tiered Menu Campaign — Reels + Macro Photography",
       gear: ["Sony A7 IV", "85mm Macro Lens", "Continuous Studio Lighting", "Electronic Gimbal"],
       postTools: ["DaVinci Resolve", "Adobe Lightroom", "CapCut"],
-      location: "Lefke, Cyprus",
       duration: "Multi-Tiered Campaign",
     },
     roleCallout: "Full Pipeline: Directed, Shot, Edited & Color Graded",
@@ -71,7 +69,7 @@ export const projects: Project[] = [
     client: "Keyvant Real Estate Management",
     category: "Real Estate",
     roles: ["Creative Director", "Cinematographer", "Editor"],
-    year: 2023,
+    year: 2026,
     synopsis:
       "A multi-part cinematic handover campaign covering quality checks and building handovers, plus a teaser for an upcoming interior design series.",
     description:
@@ -85,7 +83,6 @@ export const projects: Project[] = [
       deliverable: "Multi-Part Handover Series + Interior Design Teaser",
       gear: ["Sony A7 IV", "50mm Prime Lens", "Electronic Gimbal"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Lefke, Cyprus",
       duration: "Multi-Part Series",
     },
     roleCallout: "Directed, Shot & Edited",
@@ -97,7 +94,7 @@ export const projects: Project[] = [
     client: "LADRE",
     category: "Fashion",
     roles: ["Creative Director", "Cinematographer", "Photographer", "Editor"],
-    year: 2023,
+    year: 2026,
     synopsis:
       "A high-end style reel and lookbook campaign for clothing brand LADRE that drove viral organic reach on Instagram.",
     description:
@@ -109,7 +106,6 @@ export const projects: Project[] = [
       deliverable: "Style Reel + Full Lookbook Campaign",
       gear: ["Sony A7 IV", "50mm Prime Lens", "85mm Macro Lens", "Continuous Studio Lighting"],
       postTools: ["DaVinci Resolve", "Adobe Lightroom", "Adobe Photoshop", "CapCut"],
-      location: "Lefke, Cyprus",
       duration: "Campaign",
     },
     roleCallout: "Full Pipeline: Conceptualized, Shot, Edited & Graded",
@@ -141,7 +137,7 @@ export const projects: Project[] = [
     client: "Lombard & Walk Of Fame Cafe",
     category: "Food & Beverage",
     roles: ["Creative Director", "Cinematographer", "Editor", "Colorist", "Photographer"],
-    year: 2023,
+    year: 2026,
     synopsis:
       "A full-suite monthly content contract — 8 cinematic reels and 12 photos per cycle — using macro-lens configurations and food-centric color grading.",
     description:
@@ -155,7 +151,6 @@ export const projects: Project[] = [
       deliverable: "Monthly Retainer — 8 Cinematic Reels + 12 Photos per Cycle",
       gear: ["Sony A7 IV", "85mm Macro Lens", "Continuous Studio Lighting"],
       postTools: ["DaVinci Resolve", "Adobe Lightroom", "CapCut"],
-      location: "Lefke, Cyprus",
       duration: "Ongoing Monthly Retainer",
     },
     roleCallout: "Full Pipeline: Directed, Shot, Edited & Color Graded",
@@ -183,7 +178,7 @@ export const projects: Project[] = [
     client: "Big Bites Fast Food",
     category: "Food & Beverage",
     roles: ["Creative Director", "Cinematographer", "Photographer", "Editor"],
-    year: 2022,
+    year: 2025,
     synopsis:
       "A high-definition food menu campaign spanning cinematic reels and macro photography across the full menu lineup.",
     description:
@@ -197,7 +192,6 @@ export const projects: Project[] = [
       deliverable: "HD Food Menu Campaign — Reels + Macro Photography",
       gear: ["Sony A7 IV", "85mm Macro Lens", "Continuous Studio Lighting"],
       postTools: ["DaVinci Resolve", "Adobe Lightroom"],
-      location: "Lefke, Cyprus",
       duration: "Full Menu Campaign",
     },
     roleCallout: "Directed, Shot & Edited",
@@ -214,7 +208,7 @@ export const projects: Project[] = [
     client: "European University of Lefke",
     category: "Events & Portraits",
     roles: ["Photographer", "Videographer", "Editor"],
-    year: 2024,
+    year: 2025,
     synopsis:
       "High-volume individual graduation portraiture and highlight-video packages across successive summer and winter campus cycles.",
     description:
@@ -226,7 +220,6 @@ export const projects: Project[] = [
       deliverable: "15–20 Portrait & Highlight-Video Packages per Cycle",
       gear: ["Sony A7 IV", "50mm Prime Lens", "Continuous Studio Lighting"],
       postTools: ["Adobe Lightroom", "DaVinci Resolve", "CapCut"],
-      location: "Lefke, Cyprus",
       duration: "Seasonal Campaign",
     },
     roleCallout: "Photographed, Filmed & Edited",
@@ -244,7 +237,7 @@ export const projects: Project[] = [
     client: "AK",
     category: "Music Video",
     roles: ["Creative Director", "Cinematographer", "Editor", "Colorist"],
-    year: 2024,
+    year: 2026,
     synopsis:
       "A high-energy artist reel built for social rollout — cinematic framing, punchy cuts, and color grade tuned for night-time atmospheres.",
     description:
@@ -258,7 +251,6 @@ export const projects: Project[] = [
       deliverable: "Artist Promotional Reel",
       gear: ["Sony A7 IV", "Prime Lenses", "Electronic Gimbal"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Short-form Reel",
     },
     roleCallout: "Directed, Shot, Edited & Color Graded",
@@ -270,7 +262,7 @@ export const projects: Project[] = [
     client: "Aaignaish",
     category: "Music Video",
     roles: ["Creative Director", "Cinematographer", "Editor", "Colorist"],
-    year: 2024,
+    year: 2025,
     synopsis:
       "A moonlit cinematic music piece with atmospheric lighting, deliberate pacing, and a grade built for night sequences.",
     description:
@@ -284,7 +276,6 @@ export const projects: Project[] = [
       deliverable: "Cinematic Music Short",
       gear: ["Sony A7 IV", "Prime Lenses"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Short Film",
     },
     roleCallout: "Directed, Shot, Edited & Color Graded",
@@ -310,7 +301,6 @@ export const projects: Project[] = [
       deliverable: "Personal Cinematic Reel",
       gear: ["Sony A7 IV", "50mm Prime Lens"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Short-form Reel",
     },
     roleCallout: "Shot, Edited & Color Graded",
@@ -322,7 +312,7 @@ export const projects: Project[] = [
     client: "Sammier",
     category: "Music Video",
     roles: ["Creative Director", "Cinematographer", "Editor", "Colorist"],
-    year: 2024,
+    year: 2025,
     synopsis:
       "A cool-toned music visual with a blue-forward grade, rhythmic cutting, and widescreen cinematic framing.",
     description:
@@ -336,7 +326,6 @@ export const projects: Project[] = [
       deliverable: "Music Visual / Reel",
       gear: ["Sony A7 IV", "Prime Lenses", "Electronic Gimbal"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Music Visual",
     },
     roleCallout: "Directed, Shot, Edited & Color Graded",
@@ -348,7 +337,7 @@ export const projects: Project[] = [
     client: "Faizan",
     category: "Cinematic",
     roles: ["Cinematographer", "Editor", "Colorist"],
-    year: 2024,
+    year: 2025,
     synopsis:
       "A kinetic sports lifestyle reel — tracking shots, punchy rhythm, and contrast-heavy grade for athletic energy.",
     description:
@@ -362,7 +351,6 @@ export const projects: Project[] = [
       deliverable: "Sports Lifestyle Reel",
       gear: ["Sony A7 IV", "Prime Lenses", "Electronic Gimbal"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Short-form Reel",
     },
     roleCallout: "Shot, Edited & Color Graded",
@@ -374,7 +362,7 @@ export const projects: Project[] = [
     client: "Sadiq",
     category: "Cinematic",
     roles: ["Creative Director", "Cinematographer", "Editor"],
-    year: 2024,
+    year: 2025,
     synopsis:
       "A vertical storytelling reel with reflective pacing and a clean, modern grade — built for mobile-first delivery.",
     description:
@@ -388,7 +376,6 @@ export const projects: Project[] = [
       deliverable: "Vertical Narrative Reel",
       gear: ["Sony A7 IV", "Prime Lenses"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Short-form Reel",
     },
     roleCallout: "Directed, Shot & Edited",
@@ -400,7 +387,7 @@ export const projects: Project[] = [
     client: "Rue",
     category: "Cinematic",
     roles: ["Cinematographer", "Editor", "Colorist"],
-    year: 2024,
+    year: 2023,
     synopsis:
       "A short cinematic study — textured light, controlled movement, and an editorial grade.",
     description:
@@ -414,7 +401,6 @@ export const projects: Project[] = [
       deliverable: "Cinematic Short",
       gear: ["Sony A7 IV", "Prime Lenses"],
       postTools: ["DaVinci Resolve"],
-      location: "Cyprus",
       duration: "Short Film",
     },
     roleCallout: "Shot, Edited & Color Graded",
@@ -440,7 +426,6 @@ export const projects: Project[] = [
       deliverable: "Personal Cinematic Showreel",
       gear: ["Sony A7 IV", "Prime Lenses", "Electronic Gimbal"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Showreel",
     },
     roleCallout: "Full Pipeline: Directed, Shot, Edited & Color Graded",
@@ -452,7 +437,7 @@ export const projects: Project[] = [
     client: "Private Client",
     category: "Events & Portraits",
     roles: ["Videographer", "Editor", "Colorist"],
-    year: 2024,
+    year: 2026,
     synopsis:
       "A full event film capturing celebration beats — arrivals, speeches, dancing — with a warm, documentary-leaning grade.",
     description:
@@ -466,7 +451,6 @@ export const projects: Project[] = [
       deliverable: "Full Event Highlight Film",
       gear: ["Sony A7 IV", "Prime Lenses", "Wireless Lavalier Audio"],
       postTools: ["DaVinci Resolve", "CapCut"],
-      location: "Cyprus",
       duration: "Event Film",
     },
     roleCallout: "Filmed, Edited & Color Graded",

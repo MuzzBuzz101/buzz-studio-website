@@ -88,7 +88,7 @@ export function ContactSection() {
             </h2>
             <p className="mt-8 max-w-md text-obsidian-300">
               Currently booking commercial retainers, music video, and photography projects for{" "}
-              {new Date().getFullYear() + 1}. Based in {siteConfig.location}.
+              {new Date().getFullYear() + 1}. Working with clients worldwide.
             </p>
 
             <div className="mt-12 flex flex-col gap-3">

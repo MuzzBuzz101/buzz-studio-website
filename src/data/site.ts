@@ -5,12 +5,12 @@ export const siteConfig = {
   fullName: "Buzz Studio",
   ownerName: "Syed Muzammil Shah Kazmi",
   role: "Creative Producer | Multimedia Content Creator & Editor",
-  heroTitle: "Cinematic video for restaurants and brands in Cyprus",
+  heroTitle: "Cinematic video for restaurants and brands",
   heroSubtitle:
     "Food and drink, music videos, real estate, fashion and events. Filmed, edited and color graded by one studio.",
-  tagline: "Video Production & Photography in Cyprus",
+  tagline: "Video Production & Photography",
   description:
-    "Buzz Studio is a video production and photography studio in Lefke, Cyprus. Cinematic films, reels and photos for restaurants, cafés, real estate, fashion, music and events.",
+    "Buzz Studio is a video production and photography studio working with clients worldwide. Cinematic films, reels and photos for restaurants, cafés, real estate, fashion, music and events.",
   /** The live address. The non-www domain redirects here. */
   url: "https://www.buzzstudiosai.com",
   email: "shahkazim2016@gmail.com",
@@ -19,16 +19,22 @@ export const siteConfig = {
   phoneE164: "+905391387374",
   sms: "sms:+905391387374",
   whatsapp: "https://wa.me/905391387374",
-  location: "Lefke, Cyprus",
+  /** Shown where a place would go. The studio works internationally: no country. */
+  location: "Working worldwide",
   socials: [
     { label: "Instagram", href: "https://instagram.com/buzz_studio101" },
     { label: "LinkedIn", href: "https://linkedin.com/in/syed-muzammil-shah-kazmi" },
   ],
 };
 
-/** Silent 13-second loop cut from the case-study films, plus its first frame. */
-export const heroVideo = "/videos/hero/loop.mp4";
-export const heroPoster = "/images/hero/poster.jpg";
+/**
+ * Silent hero loop, cut from the 4K masters. `wide` is 2560x1440 for landscape
+ * screens, `tall` is 1080x1920 and framed shot by shot for phones.
+ */
+export const heroMedia = {
+  wide: { video: "/videos/hero/wide.mp4", poster: "/images/hero/wide.jpg" },
+  tall: { video: "/videos/hero/tall.mp4", poster: "/images/hero/tall.jpg" },
+};
 
 export const navLinks = [
   { label: "Work", href: "/#work" },

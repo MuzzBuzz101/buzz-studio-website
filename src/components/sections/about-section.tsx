@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, Globe } from "lucide-react";
 import { aboutContent } from "@/data/about";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -57,7 +57,7 @@ export function AboutSection() {
             </motion.div>
 
             <p className="mt-6 flex items-center gap-2 text-xs uppercase tracking-widest2 text-obsidian-400 md:mt-8">
-              <MapPin className="h-3.5 w-3.5 text-accent" />
+              <Globe className="h-3.5 w-3.5 text-accent" />
               {a.location}
             </p>
           </Reveal>

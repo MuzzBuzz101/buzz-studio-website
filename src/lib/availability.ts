@@ -2,7 +2,7 @@ export type AvailabilityStatus = "online" | "away";
 
 export type AvailabilityMode = "online" | "away" | "auto";
 
-const TIMEZONE = "Europe/Nicosia";
+const TIMEZONE = "Asia/Karachi";
 const OPEN_HOUR = 10;
 const CLOSE_HOUR = 20;
 
@@ -26,7 +26,7 @@ export function getAvailabilityMode(): AvailabilityMode {
   return "auto";
 }
 
-/** Whether local Cyprus time falls within default studio hours (10:00–20:00). */
+/** Whether local studio time falls within default studio hours (10:00–20:00). */
 export function isWithinStudioHours(date = new Date()): boolean {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: TIMEZONE,
@@ -54,7 +54,6 @@ export function getAvailabilityPayload(date = new Date()) {
   return {
     status,
     mode: getAvailabilityMode(),
-    timezone: TIMEZONE,
     hours: { open: OPEN_HOUR, close: CLOSE_HOUR },
     label:
       status === "online"

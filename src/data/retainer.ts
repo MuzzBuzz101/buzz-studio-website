@@ -70,7 +70,7 @@ export const retainerContent = {
       {
         id: "growth" as const,
         name: "Growth Retainer",
-        audience: "Local restaurants, cafes & boutiques",
+        audience: "Restaurants, cafes & boutiques",
         popular: false,
         deliverables: [
           "1 shoot day per month",
@@ -165,23 +165,6 @@ export const retainerContent = {
       "Music & Entertainment",
       "Other",
     ] as const,
-    budgets: [
-      {
-        id: "a",
-        label: "5,000–10,000 TL / month",
-        value: "5,000–10,000 TL",
-      },
-      {
-        id: "b",
-        label: "10,000–25,000 TL / month",
-        value: "10,000–25,000 TL",
-      },
-      {
-        id: "c",
-        label: "25,000 TL+ / month",
-        value: "25,000 TL+",
-      },
-    ] as const,
     submitLabel: "Request Retainer Strategy Call",
     success: {
       title: "Request received — we'll be in touch.",
@@ -191,4 +174,3 @@ export const retainerContent = {
 } as const;
 
 export type RetainerIndustry = (typeof retainerContent.form.industries)[number];
-export type RetainerBudgetValue = (typeof retainerContent.form.budgets)[number]["value"];

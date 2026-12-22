@@ -28,7 +28,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       siteName: siteConfig.fullName,
       title: project.title,
       description: project.synopsis,
-      images: project.coverImage ? [project.coverImage] : ["/images/og.jpg"],
+      images: project.coverImage ? [project.coverImage] : ["/images/share.jpg"],
     },
   };
 }

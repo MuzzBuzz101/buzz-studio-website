@@ -12,8 +12,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2022,
   },
   {
     id: "food-02",
@@ -25,8 +23,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2022,
   },
   {
     id: "food-03",
@@ -38,8 +34,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2022,
   },
   {
     id: "food-04",
@@ -51,8 +45,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2022,
   },
   {
     id: "food-05",
@@ -64,8 +56,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2022,
   },
 
   // Fashion & Portraits
@@ -79,8 +69,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Lefke, Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-02",
@@ -92,8 +80,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-03",
@@ -105,8 +91,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-04",
@@ -118,8 +102,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-05",
@@ -131,8 +113,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-06",
@@ -144,8 +124,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-07",
@@ -157,8 +135,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-08",
@@ -170,8 +146,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-09",
@@ -183,8 +157,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-10",
@@ -196,8 +168,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-11",
@@ -209,8 +179,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-12",
@@ -222,8 +190,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-13",
@@ -235,8 +201,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "85mm Macro f/1.8",
     lighting: "Continuous studio lighting",
-    location: "Lefke, Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-14",
@@ -248,8 +212,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-15",
@@ -261,8 +223,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-16",
@@ -274,8 +234,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-17",
@@ -287,8 +245,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-18",
@@ -300,8 +256,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-19",
@@ -313,8 +267,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-20",
@@ -326,8 +278,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-21",
@@ -339,8 +289,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-22",
@@ -352,8 +300,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-23",
@@ -365,8 +311,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-24",
@@ -378,8 +322,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-25",
@@ -391,8 +333,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-26",
@@ -404,8 +344,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-27",
@@ -417,8 +355,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-28",
@@ -430,8 +366,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-29",
@@ -443,8 +377,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-30",
@@ -456,8 +388,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
   {
     id: "fashion-31",
@@ -469,8 +399,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "Cyprus",
-    year: 2023,
   },
 
   // Events & Graduation
@@ -484,8 +412,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-02",
@@ -497,8 +423,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-03",
@@ -510,8 +434,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-04",
@@ -523,8 +445,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-05",
@@ -536,8 +456,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-06",
@@ -549,8 +467,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-07",
@@ -562,8 +478,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-08",
@@ -575,8 +489,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-09",
@@ -588,8 +500,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-10",
@@ -601,8 +511,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-11",
@@ -614,8 +522,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-12",
@@ -627,8 +533,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-13",
@@ -640,8 +544,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-14",
@@ -653,8 +555,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-15",
@@ -666,8 +566,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-16",
@@ -679,8 +577,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-17",
@@ -692,8 +588,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-18",
@@ -705,8 +599,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-19",
@@ -718,8 +610,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-20",
@@ -731,8 +621,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-21",
@@ -744,8 +632,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-22",
@@ -757,8 +643,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-23",
@@ -770,8 +654,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-24",
@@ -783,8 +665,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-25",
@@ -796,8 +676,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-26",
@@ -809,8 +687,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-27",
@@ -822,8 +698,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-28",
@@ -835,8 +709,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-29",
@@ -848,8 +720,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-30",
@@ -861,8 +731,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-31",
@@ -874,8 +742,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-32",
@@ -887,8 +753,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-33",
@@ -900,8 +764,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-34",
@@ -913,8 +775,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-35",
@@ -926,8 +786,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
   {
     id: "grad-36",
@@ -939,8 +797,6 @@ export const stills: StillPhoto[] = [
     camera: "Sony A7 IV",
     lens: "50mm Prime f/1.8",
     lighting: "Available / natural light",
-    location: "European University of Lefke",
-    year: 2024,
   },
 ];
 

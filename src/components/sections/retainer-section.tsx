@@ -111,7 +111,6 @@ export function RetainerSection() {
   const c = retainerContent;
   const [selectedTier, setSelectedTier] = useState<RetainerTierId | "">("");
   const [industry, setIndustry] = useState<string | undefined>(undefined);
-  const [budget, setBudget] = useState<string | undefined>(undefined);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle"
   );
@@ -143,9 +142,11 @@ export function RetainerSection() {
           ? "Scale Retainer"
           : undefined;
 
+    const budget = String(form.get("budget") || "").trim();
+
     if (!industry || !budget) {
       setStatus("error");
-      setErrorMessage("Please select an industry and monthly content budget.");
+      setErrorMessage("Please select an industry and enter a monthly content budget.");
       return;
     }
 
@@ -190,7 +191,6 @@ export function RetainerSection() {
       setStatus("success");
       formEl.reset();
       setIndustry(undefined);
-      setBudget(undefined);
       setSelectedTier("");
     } catch (err) {
       setStatus("error");
@@ -619,21 +619,16 @@ export function RetainerSection() {
                       </Select>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs uppercase tracking-widest2 text-obsidian-400">
+                      <label htmlFor="retainer-budget" className="text-xs uppercase tracking-widest2 text-obsidian-400">
                         Monthly Content Budget
                       </label>
-                      <Select value={budget} onValueChange={setBudget}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select budget range" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {c.form.budgets.map((item) => (
-                            <SelectItem key={item.id} value={item.value}>
-                              {item.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <input
+                        id="retainer-budget"
+                        name="budget"
+                        required
+                        placeholder="Amount and currency"
+                        className="h-14 rounded-lg border border-white/15 bg-white/[0.02] px-4 text-sm text-white placeholder:text-obsidian-500 focus:outline-none focus:ring-1 focus:ring-white/40"
+                      />
                     </div>
                     <div className="flex flex-col gap-2 sm:col-span-2">
                       <label

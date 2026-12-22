@@ -10,10 +10,15 @@ import { siteConfig } from "@/data/site";
  * The heading, text and buttons are plain and never fade in: they must be
  * readable the moment the page opens.
  *
- * The background is one short, silent loop (about 2.4 MB). Don't point it at a
- * full case-study film: those run to 73 MB and play on every visit.
+ * The background is one short, silent loop per screen shape. Don't point it at
+ * a full case-study film: those run to 73 MB and play on every visit.
  */
-export function Hero({ videoSrc, poster }: { videoSrc: string; poster: string }) {
+interface HeroClip {
+  video: string;
+  poster: string;
+}
+
+export function Hero({ media }: { media: { wide: HeroClip; tall: HeroClip } }) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -74,10 +79,18 @@ export function Hero({ videoSrc, poster }: { videoSrc: string; poster: string })
       className="relative flex h-[100svh] min-h-[560px] w-full items-end overflow-hidden bg-obsidian-950"
     >
       <div ref={bgRef} className="absolute inset-0">
+        {/* First frame, shown until the video for this screen shape is ready. */}
+        <picture>
+          <source media="(orientation: portrait)" srcSet={media.tall.poster} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={media.wide.poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
         <video
           ref={videoRef}
-          src={videoSrc}
-          poster={poster}
           autoPlay
           muted
           loop
@@ -85,13 +98,17 @@ export function Hero({ videoSrc, poster }: { videoSrc: string; poster: string })
           aria-hidden
           tabIndex={-1}
           className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/45 to-obsidian-950/25" />
+        >
+          <source media="(orientation: portrait)" src={media.tall.video} type="video/mp4" />
+          <source src={media.wide.video} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-obsidian-950/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian-950/45 to-transparent" />
       </div>
 
       <div className="container relative z-10 pb-28 pt-32 md:pb-24">
         <p
-          className="mb-5 text-xs uppercase tracking-widest2 text-obsidian-100"
+          className="mb-5 text-xs uppercase tracking-[0.2em] sm:tracking-widest2 text-obsidian-100"
         >
           {siteConfig.fullName} · {siteConfig.location}
         </p>

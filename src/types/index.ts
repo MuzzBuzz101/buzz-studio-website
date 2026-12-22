@@ -69,7 +69,7 @@ export interface StillPhoto {
   lens?: string;
   lighting?: string;
   location?: string;
-  year: number;
+  year?: number;
 }
 
 export interface CapabilityPillar {
