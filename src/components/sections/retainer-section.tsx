@@ -214,7 +214,7 @@ export function RetainerSection() {
 
       <div className="container relative">
         {/* Hero */}
-        <div className="mb-24 grid items-end gap-12 lg:mb-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="mb-24 grid grid-cols-1 items-end gap-12 lg:mb-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Reveal>
             <p className="text-xs uppercase tracking-widest2 text-obsidian-400">
               {c.eyebrow}
@@ -357,7 +357,7 @@ export function RetainerSection() {
             <p className="mt-4 max-w-md text-sm text-obsidian-400">{c.tiers.note}</p>
           </Reveal>
 
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
             {c.tiers.items.map((tier, i) => (
               <Reveal key={tier.id} delay={i * 100}>
                 <article
@@ -369,12 +369,17 @@ export function RetainerSection() {
                   )}
                 >
                   {tier.popular && "badge" in tier && tier.badge ? (
-                    <span className="absolute right-7 top-7 rounded-full border border-accent/50 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest2 text-accent-soft md:right-9 md:top-9">
+                    <span className="mb-5 self-start rounded-full border border-accent/50 bg-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest2 text-accent-soft sm:absolute sm:right-7 sm:top-7 sm:mb-0 md:right-9 md:top-9">
                       {tier.badge}
                     </span>
                   ) : null}
 
-                  <p className="text-xs uppercase tracking-widest2 text-obsidian-400">
+                  <p
+                    className={cn(
+                      "text-xs uppercase tracking-widest2 text-obsidian-400",
+                      tier.popular && "sm:pr-44"
+                    )}
+                  >
                     {tier.audience}
                   </p>
                   <h4 className="mt-4 font-display text-3xl text-white md:text-4xl">

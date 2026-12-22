@@ -58,20 +58,20 @@ export function Header() {
             {siteConfig.name}
           </Link>
 
-          <nav className="hidden items-center gap-10 md:flex">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 data-cursor="hover"
-                className="text-sm uppercase tracking-widest2 text-obsidian-300 transition-colors duration-300 hover:text-white"
+                className="whitespace-nowrap text-xs uppercase tracking-[0.14em] text-obsidian-100 transition-colors duration-300 hover:text-white"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button asChild size="sm" variant="outline">
               <Link href="/#contact">Start a Project</Link>
             </Button>
@@ -81,7 +81,7 @@ export function Header() {
             onClick={() => setMenuOpen(true)}
             data-cursor="hover"
             aria-label="Open menu"
-            className="flex h-10 w-10 items-center justify-center text-white md:hidden"
+            className="flex h-10 w-10 items-center justify-center text-white lg:hidden"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -95,7 +95,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[80] flex flex-col bg-obsidian-950 md:hidden"
+            className="fixed inset-0 z-[80] flex flex-col overflow-y-auto bg-obsidian-950 lg:hidden"
           >
             <div className="container flex h-20 items-center justify-between">
               <span className="font-display text-xl tracking-[0.2em] text-white">
@@ -120,7 +120,7 @@ export function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="font-display text-4xl text-obsidian-100"
+                    className="font-display text-3xl text-obsidian-100 sm:text-4xl"
                   >
                     {link.label}
                   </Link>

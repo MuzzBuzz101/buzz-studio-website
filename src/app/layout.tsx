@@ -31,27 +31,16 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.fullName}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "creative producer",
-    "cinematographer",
-    "video editor",
-    "commercial photographer",
-    "music video director",
-    "colorist",
-    "content creator Cyprus",
-  ],
   openGraph: {
     type: "website",
     url: siteConfig.url,
     title: `${siteConfig.fullName} — ${siteConfig.tagline}`,
     description: siteConfig.description,
     siteName: siteConfig.fullName,
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: siteConfig.fullName }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.fullName} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
-  },
+  // Title, text and picture come from openGraph, so each page shows its own.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin, Clock } from "lucide-react";
 import { VimeoEmbed } from "@/components/ui/vimeo-embed";
 import { LocalVideoEmbed } from "@/components/ui/local-video-embed";
+import { siteConfig } from "@/data/site";
 import { getAllSlugs, getProjectBySlug, projects } from "@/data/projects";
 import { RevealGallery, RevealHeader } from "@/components/sections/case-study-reveal";
 
@@ -21,10 +22,13 @@ export function generateMetadata({ params }: PageProps): Metadata {
   return {
     title: project.title,
     description: project.synopsis,
+    alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
+      url: `/work/${project.slug}`,
+      siteName: siteConfig.fullName,
       title: project.title,
       description: project.synopsis,
-      images: project.coverImage ? [project.coverImage] : undefined,
+      images: project.coverImage ? [project.coverImage] : ["/images/og.jpg"],
     },
   };
 }

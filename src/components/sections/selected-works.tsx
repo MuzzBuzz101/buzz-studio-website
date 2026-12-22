@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutGrid, List } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, LayoutGrid, List } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/ui/project-card";
 import { Reveal } from "@/components/ui/reveal";
 import { Project } from "@/types";
@@ -62,6 +64,14 @@ export function SelectedWorks({ projects }: { projects: Project[] }) {
             ))}
           </div>
         )}
+
+        <div className="mt-12 flex justify-center">
+          <Button asChild variant="outline">
+            <Link href="/#motion-stills">
+              See All Projects <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

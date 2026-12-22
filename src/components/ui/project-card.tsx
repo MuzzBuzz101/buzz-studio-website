@@ -66,7 +66,7 @@ export function ProjectCard({ project, index, view = "grid" }: ProjectCardProps)
             startIndex={0}
             className="object-cover transition-transform duration-1200 ease-cinematic group-hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
 
           <div className="absolute left-5 top-5 flex items-center gap-2">
             <span className="rounded-full border border-white/25 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-widest2 text-white/80 backdrop-blur-sm">
@@ -75,7 +75,7 @@ export function ProjectCard({ project, index, view = "grid" }: ProjectCardProps)
           </div>
 
           <div className="absolute inset-x-0 bottom-0 translate-y-2 p-6 transition-transform duration-500 group-hover:translate-y-0">
-            <p className="text-xs uppercase tracking-widest2 text-obsidian-300">
+            <p className="text-xs uppercase tracking-[0.2em] text-obsidian-100">
               {project.client} — {project.year}
             </p>
             <h3 className="mt-2 font-display text-2xl text-white md:text-[1.7rem]">

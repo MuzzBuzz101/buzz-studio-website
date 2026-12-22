@@ -48,7 +48,13 @@ export function RotatingCover({
 
   return (
     <>
-      {images.map((src, i) => (
+      {images.map((src, i) => {
+        // Only the current photo and its neighbours (for the crossfade) are
+        // mounted, so a card never downloads its whole gallery at once.
+        const n = images.length;
+        const near = i === index || i === (index + 1) % n || i === (index - 1 + n) % n;
+        if (!near) return null;
+        return (
         <Image
           key={src}
           src={src}
@@ -61,7 +67,8 @@ export function RotatingCover({
             i === index ? "opacity-100" : "opacity-0"
           )}
         />
-      ))}
+        );
+      })}
     </>
   );
 }

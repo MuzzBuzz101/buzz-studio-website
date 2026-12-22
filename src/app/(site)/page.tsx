@@ -8,14 +8,39 @@ import { RetainerSection } from "@/components/sections/retainer-section";
 import { ClientsTicker } from "@/components/sections/clients-ticker";
 import { ContactSection } from "@/components/sections/contact-section";
 import { getFeaturedProjects, projects } from "@/data/projects";
-import { heroVideos, heroImages } from "@/data/site";
+import type { Metadata } from "next";
+import { heroPoster, heroVideo, siteConfig } from "@/data/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+/** Tells Google what the business is, where it is and how to reach it. */
+const businessData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.fullName,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  image: `${siteConfig.url}/images/og.jpg`,
+  email: siteConfig.email,
+  telephone: siteConfig.phoneE164,
+  founder: { "@type": "Person", name: siteConfig.ownerName },
+  address: { "@type": "PostalAddress", addressLocality: "Lefke", addressCountry: "CY" },
+  areaServed: "Cyprus",
+  sameAs: siteConfig.socials.map((social) => social.href),
+};
 
 export default function Home() {
-  const featuredProjects = getFeaturedProjects();
+  const featuredProjects = getFeaturedProjects().slice(0, 6);
 
   return (
     <>
-      <Hero videos={heroVideos} images={heroImages} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }}
+      />
+      <Hero videoSrc={heroVideo} poster={heroPoster} />
       <SelectedWorks projects={featuredProjects} />
       <MotionStillsSection projects={projects} />
       <PipelineSection />

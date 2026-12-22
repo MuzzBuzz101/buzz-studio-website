@@ -76,14 +76,14 @@ function MotionGrid({ projects }: { projects: Project[] }) {
               startIndex={1}
               className="object-cover transition-transform duration-1000 ease-cinematic group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-black/30 transition-colors duration-500 group-hover:bg-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 transition-colors duration-500 group-hover:bg-black/50" />
             <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-obsidian-950">
                 <Play className="h-5 w-5 pl-0.5" />
               </span>
             </div>
             <div className="absolute inset-x-0 bottom-0 p-4">
-              <p className="text-xs uppercase tracking-widest2 text-obsidian-300">{project.category}</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-obsidian-100">{project.category}</p>
               <h4 className="mt-1 font-display text-lg text-white">{project.title}</h4>
             </div>
           </Link>
