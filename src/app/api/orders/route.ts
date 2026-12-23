@@ -3,6 +3,7 @@ import { createOrder } from "@/lib/admin-store";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 interface OrderBody {
   name?: string;

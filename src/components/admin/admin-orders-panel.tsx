@@ -8,13 +8,14 @@ import {
   CheckCircle2,
   Copy,
   Mail,
-  Reply,
   Search,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AdminOrder, OrderStatus } from "@/lib/admin-types";
 import { cn } from "@/lib/utils";
+import type { GmailInfo } from "@/lib/gmail";
+import { AdminReplyBox } from "./admin-reply-box";
 import { formatDate, formatRelativeTime, orderStatusLabel } from "./admin-utils";
 
 type FilterChip = "all" | OrderStatus;
@@ -30,12 +31,16 @@ const FILTERS: { id: FilterChip; label: string }[] = [
 export function AdminOrdersPanel({
   orders,
   busy,
+  gmail,
+  onSendReply,
   onStatusChange,
   onCopyEmail,
   searchRef,
 }: {
   orders: AdminOrder[];
   busy: boolean;
+  gmail: GmailInfo | null;
+  onSendReply: (id: string, subject: string, message: string) => Promise<boolean>;
   onStatusChange: (id: string, status: OrderStatus) => Promise<void>;
   onCopyEmail: (email: string) => void;
   searchRef?: React.RefObject<HTMLInputElement>;
@@ -290,16 +295,6 @@ export function AdminOrdersPanel({
                       Restore
                     </Button>
                   )}
-                  <Button size="sm" variant="outline" asChild>
-                    <a
-                      href={`mailto:${encodeURIComponent(selected.email)}?subject=${encodeURIComponent(
-                        `Re: ${selected.inquiryType || "your inquiry"} — Buzz Studio`
-                      )}`}
-                    >
-                      <Reply className="h-3.5 w-3.5" />
-                      Reply
-                    </a>
-                  </Button>
                   <Button
                     size="sm"
                     variant="outline"
@@ -408,6 +403,13 @@ export function AdminOrdersPanel({
                     {selected.message || "—"}
                   </p>
                 </div>
+
+                <AdminReplyBox
+                  key={selected.id}
+                  order={selected}
+                  gmail={gmail}
+                  onSend={onSendReply}
+                />
               </div>
             </motion.aside>
           </>

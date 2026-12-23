@@ -13,6 +13,7 @@ import type {
   OrderStatus,
 } from "@/lib/admin-types";
 import type { AnalyticsSummary } from "@/lib/admin-store";
+import type { GmailInfo } from "@/lib/gmail";
 import { AdminDashboardPanel } from "./admin-dashboard-panel";
 import { AdminMediaPanel } from "./admin-media-panel";
 import { AdminOrdersPanel } from "./admin-orders-panel";
@@ -32,6 +33,7 @@ function AdminDashboardInner() {
   const [folders, setFolders] = useState<AdminFolder[]>([]);
   const [media, setMedia] = useState<AdminMedia[]>([]);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [gmail, setGmail] = useState<GmailInfo | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null);
@@ -81,6 +83,7 @@ function AdminDashboardInner() {
     };
     const ordersData = (await ordersRes.json()) as {
       orders?: AdminOrder[];
+      gmail?: GmailInfo;
       error?: string;
     };
     const analyticsData = (await analyticsRes.json()) as {
@@ -104,6 +107,7 @@ function AdminDashboardInner() {
     setFolders(foldersData.folders || []);
     setMedia(mediaData.media || []);
     setOrders(ordersData.orders || []);
+    setGmail(ordersData.gmail || null);
     setAnalytics(analyticsData.analytics || null);
     setStorage(foldersData.storage || mediaData.storage || null);
     setSelectedFolderId((prev) => {
@@ -321,6 +325,47 @@ function AdminDashboardInner() {
     }
   }
 
+  /** True once the email has gone, even if refreshing the list then fails. */
+  async function sendReply(
+    id: string,
+    subject: string,
+    message: string
+  ): Promise<boolean> {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/orders/reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, subject, message }),
+      });
+      const data = (await res.json()) as {
+        order?: AdminOrder;
+        saved?: boolean;
+        error?: string;
+      };
+      if (!res.ok) throw new Error(data.error || "The email was not sent.");
+      const updated = data.order;
+      if (updated) {
+        setOrders((prev) => prev.map((o) => (o.id === id ? updated : o)));
+      }
+      toast(
+        data.saved === false
+          ? "Email sent, but no copy was saved here. It is in your Gmail Sent folder."
+          : "Email sent"
+      );
+      return true;
+    } catch (err) {
+      const text =
+        err instanceof Error ? err.message : "The email was not sent.";
+      setError(text);
+      toast(text, "error");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function copyEmail(email: string) {
     try {
       await navigator.clipboard.writeText(email);
@@ -418,6 +463,8 @@ function AdminDashboardInner() {
                     <AdminOrdersPanel
                       orders={orders}
                       busy={busy}
+                      gmail={gmail}
+                      onSendReply={sendReply}
                       onStatusChange={setOrderStatus}
                       onCopyEmail={copyEmail}
                       searchRef={searchRef}

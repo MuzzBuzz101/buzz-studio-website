@@ -22,6 +22,13 @@ export interface AdminMedia {
   blobPathname?: string;
 }
 
+export interface AdminOrderReply {
+  id: string;
+  sentAt: string;
+  subject: string;
+  message: string;
+}
+
 export interface AdminOrder {
   id: string;
   createdAt: string;
@@ -33,6 +40,8 @@ export interface AdminOrder {
   message?: string;
   videoLength?: string;
   meta?: Record<string, unknown>;
+  /** Emails sent to this client from the admin page. */
+  replies?: AdminOrderReply[];
 }
 
 export interface AnalyticsDailyBucket {

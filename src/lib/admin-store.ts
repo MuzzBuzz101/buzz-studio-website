@@ -1,6 +1,15 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { del, get, list, put } from "@vercel/blob";
+import { del, put } from "@vercel/blob";
+import {
+  blobToken,
+  createJson,
+  getBlobAccess,
+  hasBlobToken,
+  readJson,
+  readJsonFolder,
+  updateJson,
+} from "@/lib/json-files";
 import {
   ALLOWED_IMAGE_TYPES,
   ALLOWED_VIDEO_TYPES,
@@ -11,6 +20,7 @@ import {
   type AdminFolder,
   type AdminMedia,
   type AdminOrder,
+  type AdminOrderReply,
   type AdminStore,
   type AnalyticsDailyBucket,
   type AnalyticsStore,
@@ -19,25 +29,19 @@ import {
   type OrderStatus,
 } from "@/lib/admin-types";
 
-const LOCAL_STORE_PATH = path.join(process.cwd(), "data", "admin-store.json");
-const BLOB_STORE_PATHNAME = "admin/store.json";
+/**
+ * Folders and media. Also holds the orders and visit counts saved before they
+ * got files of their own; those are only ever read from here, never changed.
+ */
+const STORE_FILE = "admin/store.json";
+/** Visit counts, kept away from the orders so a page visit can't touch them. */
+const ANALYTICS_FILE = "admin/analytics.json";
+/** One file per order. */
+const ORDERS_FOLDER = "admin/orders/";
 
 type StoreBackend = "blob" | "local";
-type BlobAccess = "public" | "private";
 
-export function hasBlobToken(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
-}
-
-/** Private Blob stores require access:'private' (default). Set BLOB_ACCESS=public only for public stores. */
-export function getBlobAccess(): BlobAccess {
-  const value = process.env.BLOB_ACCESS?.trim().toLowerCase();
-  return value === "public" ? "public" : "private";
-}
-
-function blobToken() {
-  return process.env.BLOB_READ_WRITE_TOKEN;
-}
+export { getBlobAccess, hasBlobToken };
 
 export function isVercelRuntime(): boolean {
   return process.env.VERCEL === "1";
@@ -168,103 +172,19 @@ function ensureDailyBucket(
   return bucket;
 }
 
-async function ensureLocalDir(filePath: string) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-}
-
-async function readLocalStore(): Promise<AdminStore> {
-  try {
-    const text = await fs.readFile(LOCAL_STORE_PATH, "utf8");
-    return normalizeStore(JSON.parse(text));
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT") return normalizeStore(null);
-    throw err;
-  }
-}
-
-async function writeLocalStore(store: AdminStore): Promise<void> {
-  await ensureLocalDir(LOCAL_STORE_PATH);
-  await fs.writeFile(LOCAL_STORE_PATH, JSON.stringify(store, null, 2), "utf8");
-}
-
-async function streamToText(stream: ReadableStream<Uint8Array>): Promise<string> {
-  return new Response(stream).text();
-}
-
-async function readBlobStore(): Promise<AdminStore> {
-  const access = getBlobAccess();
-  const token = blobToken();
-
-  if (access === "private") {
-    const result = await get(BLOB_STORE_PATHNAME, {
-      access: "private",
-      useCache: false,
-      token,
-    });
-    if (!result || result.statusCode !== 200 || !result.stream) {
-      return normalizeStore(null);
-    }
-    try {
-      return normalizeStore(JSON.parse(await streamToText(result.stream)));
-    } catch {
-      return normalizeStore(null);
-    }
-  }
-
-  const { blobs } = await list({ prefix: BLOB_STORE_PATHNAME, limit: 10, token });
-  const match = blobs.find((b) => b.pathname === BLOB_STORE_PATHNAME) ?? blobs[0];
-  if (!match) return normalizeStore(null);
-  const res = await fetch(match.url, { cache: "no-store" });
-  if (!res.ok) return normalizeStore(null);
-  return normalizeStore(await res.json());
-}
-
-async function writeBlobStore(store: AdminStore): Promise<void> {
-  await put(BLOB_STORE_PATHNAME, JSON.stringify(store, null, 2), {
-    access: getBlobAccess(),
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    contentType: "application/json",
-    token: blobToken(),
-  });
-}
-
 /** Authenticated proxy URL for private media (admin UI). */
 export function adminMediaProxyUrl(pathname: string): string {
   return `/api/admin/file?pathname=${encodeURIComponent(pathname)}`;
 }
 
-export async function readStore(): Promise<AdminStore> {
-  if (hasBlobToken()) return readBlobStore();
-  return readLocalStore();
-}
-
-async function writeStore(store: AdminStore): Promise<void> {
-  if (hasBlobToken()) {
-    await writeBlobStore(store);
-    return;
-  }
-  await writeLocalStore(store);
+async function readStore(): Promise<AdminStore> {
+  return normalizeStore(await readJson(STORE_FILE));
 }
 
 async function updateStore(
-  mutator: (store: AdminStore) => AdminStore | Promise<AdminStore>
+  mutator: (store: AdminStore) => AdminStore
 ): Promise<AdminStore> {
-  const current = await readStore();
-  const next = await mutator({
-    folders: [...current.folders],
-    media: [...current.media],
-    orders: [...current.orders],
-    analytics: {
-      ...current.analytics,
-      videoViews: { ...current.analytics.videoViews },
-      visitorIds: [...(current.analytics.visitorIds || [])],
-      daily: current.analytics.daily.map((d) => ({ ...d })),
-    },
-  });
-  await writeStore(next);
-  return next;
+  return updateJson(STORE_FILE, (raw) => mutator(normalizeStore(raw)));
 }
 
 export async function listFolders(): Promise<AdminFolder[]> {
@@ -449,10 +369,40 @@ export async function deleteMedia(mediaId: string): Promise<void> {
   });
 }
 
+function newestFirst(a: AdminOrder, b: AdminOrder): number {
+  return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+}
+
+function orderFile(orderId: string): string {
+  if (!/^[a-zA-Z0-9_-]{1,80}$/.test(orderId)) throw new Error("Order not found.");
+  return `${ORDERS_FOLDER}${orderId}.json`;
+}
+
 export async function listOrders(): Promise<AdminOrder[]> {
-  const store = await readStore();
-  return [...store.orders].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  const [store, files] = await Promise.all([
+    readStore(),
+    readJsonFolder(ORDERS_FOLDER),
+  ]);
+  const byId = new Map(store.orders.map((o) => [o.id, o]));
+  for (const order of files as AdminOrder[]) byId.set(order.id, order);
+  return Array.from(byId.values()).sort(newestFirst);
+}
+
+export async function getOrder(orderId: string): Promise<AdminOrder> {
+  const saved = (await readJson(orderFile(orderId))) as AdminOrder | null;
+  if (saved) return saved;
+  const older = (await readStore()).orders.find((o) => o.id === orderId);
+  if (!older) throw new Error("Order not found.");
+  return older;
+}
+
+/** Changes one order. An order from the old shared list gets its own file here. */
+async function updateOrder(
+  orderId: string,
+  change: (order: AdminOrder) => AdminOrder
+): Promise<AdminOrder> {
+  return updateJson(orderFile(orderId), async (raw) =>
+    change((raw as AdminOrder | null) ?? (await getOrder(orderId)))
   );
 }
 
@@ -485,10 +435,7 @@ export async function createOrder(input: {
     meta: input.meta,
   };
 
-  await updateStore((store) => {
-    store.orders.unshift(order);
-    return store;
-  });
+  await createJson(orderFile(order.id), order);
 
   return order;
 }
@@ -501,18 +448,25 @@ export async function updateOrderStatus(
     throw new Error("Invalid status.");
   }
 
-  let updated: AdminOrder | null = null;
-  await updateStore((store) => {
-    const idx = store.orders.findIndex((o) => o.id === orderId);
-    if (idx === -1) throw new Error("Order not found.");
-    const next = { ...store.orders[idx]!, status };
-    store.orders[idx] = next;
-    updated = next;
-    return store;
-  });
+  return updateOrder(orderId, (order) => ({ ...order, status }));
+}
 
-  if (!updated) throw new Error("Order not found.");
-  return updated;
+/** Keeps a copy of a sent reply on the order, and moves a new order to "in progress". */
+export async function addOrderReply(
+  orderId: string,
+  input: { subject: string; message: string }
+): Promise<AdminOrder> {
+  const reply: AdminOrderReply = {
+    id: createId("rep"),
+    sentAt: new Date().toISOString(),
+    subject: input.subject,
+    message: input.message,
+  };
+  return updateOrder(orderId, (order) => ({
+    ...order,
+    status: order.status === "new" ? "read" : order.status,
+    replies: [...(order.replies ?? []), reply],
+  }));
 }
 
 export type AnalyticsEventType = "pageview" | "visit" | "video_view";
@@ -528,8 +482,11 @@ export async function recordAnalyticsEvent(input: {
     input.visitorId.trim().slice(0, 64) || createId("vid");
   let isNewVisitor = false;
 
-  await updateStore((store) => {
-    const analytics = store.analytics;
+  await updateJson(ANALYTICS_FILE, async (raw) => {
+    isNewVisitor = false;
+    const analytics = raw
+      ? normalizeAnalytics(raw)
+      : (await readStore()).analytics;
     const ids = analytics.visitorIds || [];
     const known = ids.includes(visitorId);
     if (!known) {
@@ -544,14 +501,14 @@ export async function recordAnalyticsEvent(input: {
 
     if (input.type === "visit") {
       if (isNewVisitor) day.visitors += 1;
-      return store;
+      return analytics;
     }
 
     if (input.type === "pageview") {
       analytics.pageViews += 1;
       day.pageViews += 1;
       if (isNewVisitor) day.visitors += 1;
-      return store;
+      return analytics;
     }
 
     // video_view
@@ -562,7 +519,7 @@ export async function recordAnalyticsEvent(input: {
     analytics.videoViews[key] = (analytics.videoViews[key] || 0) + 1;
     day.videoViews += 1;
     if (isNewVisitor) day.visitors += 1;
-    return store;
+    return analytics;
   });
 
   return { visitorId, isNewVisitor };
@@ -584,8 +541,13 @@ export type AnalyticsSummary = {
 };
 
 export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
-  const store = await readStore();
-  const analytics = store.analytics;
+  const [savedAnalytics, allOrders] = await Promise.all([
+    readJson(ANALYTICS_FILE),
+    listOrders(),
+  ]);
+  const analytics = savedAnalytics
+    ? normalizeAnalytics(savedAnalytics)
+    : (await readStore()).analytics;
   const videoViews = Object.entries(analytics.videoViews)
     .map(([id, views]) => ({ id, views }))
     .sort((a, b) => b.views - a.views)
@@ -597,11 +559,11 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
   );
 
   const orders = {
-    pending: store.orders.filter((o) => o.status === "new").length,
-    inProgress: store.orders.filter((o) => o.status === "read").length,
-    done: store.orders.filter((o) => o.status === "done").length,
-    archived: store.orders.filter((o) => o.status === "archived").length,
-    total: store.orders.length,
+    pending: allOrders.filter((o) => o.status === "new").length,
+    inProgress: allOrders.filter((o) => o.status === "read").length,
+    done: allOrders.filter((o) => o.status === "done").length,
+    archived: allOrders.filter((o) => o.status === "archived").length,
+    total: allOrders.length,
   };
 
   // Fill last 30 days for charts (zeros for missing days)
