@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { createOrder } from "@/lib/admin-store";
+import { sendOrderAlert } from "@/lib/order-alert";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 interface OrderBody {
   name?: string;
@@ -81,6 +83,8 @@ export async function POST(request: Request) {
       videoLength,
       meta: { ...clientMeta, source },
     });
+
+    await sendOrderAlert(order);
 
     return NextResponse.json({ ok: true, id: order.id }, { status: 201 });
   } catch (err) {
