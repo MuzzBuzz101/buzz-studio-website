@@ -14,8 +14,22 @@ export function daysUntil(day: string, now = new Date()): number {
   return Math.round((Date.parse(day) - Date.parse(studioDay(now))) / DAY_MS);
 }
 
+/** Still to be done: not finished and not called off. */
+export function isOpen(project: Project): boolean {
+  return project.stage !== "done" && project.stage !== "cancelled";
+}
+
+/** Different clients who have said yes and still have open work. */
+export function clientsOnBoard(projects: Project[]): number {
+  return new Set(
+    projects
+      .filter((p) => p.kind === "client" && p.onBoard && isOpen(p))
+      .map((p) => (p.client || p.title).toLowerCase())
+  ).size;
+}
+
 export function dueText(project: Project, now = new Date()): string | null {
-  if (!project.due || project.stage === "done") return null;
+  if (!project.due || !isOpen(project)) return null;
   const days = daysUntil(project.due, now);
   if (days < 0) return days === -1 ? "1 day late" : `${-days} days late`;
   if (days === 0) return "Due today";
@@ -26,7 +40,7 @@ export function dueText(project: Project, now = new Date()): string | null {
 
 export function isLate(project: Project, now = new Date()): boolean {
   return Boolean(
-    project.due && project.stage !== "done" && daysUntil(project.due, now) < 0
+    project.due && isOpen(project) && daysUntil(project.due, now) < 0
   );
 }
 
@@ -50,6 +64,7 @@ export function groupProjects(projects: Project[]) {
     done: projects
       .filter((p) => p.stage === "done")
       .sort((a, b) => ((a.doneAt ?? "") < (b.doneAt ?? "") ? 1 : -1)),
+    cancelled: pick("cancelled"),
   };
 }
 
@@ -59,7 +74,7 @@ export function startHere(
   now = new Date()
 ): { project: Project; reason: string }[] {
   return projects
-    .filter((p) => p.stage === "active" || p.stage === "waiting" || (p.due && p.stage !== "done"))
+    .filter((p) => p.stage === "active" || p.stage === "waiting" || (p.due && isOpen(p)))
     .map((project) => {
       const left = project.tasks.filter((t) => !t.done).length;
       const progress = project.tasks.length ? 1 - left / project.tasks.length : 0;
@@ -121,6 +136,7 @@ export function buildReport(
 ): { subject: string; message: string } {
   const groups = groupProjects(book.projects);
   const weekAgo = new Date(now.getTime() - 7 * DAY_MS).toISOString();
+  const onBoard = clientsOnBoard(book.projects);
   const quiet = groups.active.filter(
     (p) => now.getTime() - Date.parse(p.updatedAt) > QUIET_DAYS * DAY_MS
   );
@@ -152,6 +168,7 @@ export function buildReport(
     subject: `Your projects today: ${groups.active.length} active, ${groups.waiting.length} pending`,
     message: [
       headline(book.projects),
+      ...(onBoard ? [`${onBoard} ${onBoard === 1 ? "client" : "clients"} on board.`] : []),
       "",
       ...(newOrders
         ? [`${newOrders} new ${newOrders === 1 ? "order is" : "orders are"} waiting for a reply.`, ""]

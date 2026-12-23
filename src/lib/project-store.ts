@@ -15,7 +15,7 @@ const MAX_PROJECTS = 500;
 const MAX_TASKS = 60;
 const MAX_NOTES = 40;
 
-const STAGES: ProjectStage[] = ["active", "waiting", "planned", "done"];
+const STAGES: ProjectStage[] = ["active", "waiting", "planned", "done", "cancelled"];
 const KINDS: ProjectKind[] = ["client", "personal", "studio"];
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
@@ -110,6 +110,7 @@ export function applyPatch(
   if (patch.category !== undefined) {
     project.category = line(patch.category, 40) || undefined;
   }
+  if (typeof patch.onBoard === "boolean") project.onBoard = patch.onBoard;
   if (patch.next !== undefined) project.next = line(patch.next, 240) || undefined;
   if (due !== undefined) project.due = due || undefined;
   if (patch.orderId && !old) project.orderId = line(patch.orderId, 80);
@@ -138,6 +139,9 @@ export function applyPatch(
     );
 
   const notes: ProjectNote[] = [];
+  if (Boolean(project.onBoard) !== Boolean(old?.onBoard)) {
+    notes.push({ at: now, text: project.onBoard ? "Client on board" : "Client not on board", by });
+  }
   const text = line(patch.note, 500);
   if (text) notes.push({ at: now, text, by });
   if (old && old.stage !== stage) {

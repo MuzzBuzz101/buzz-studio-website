@@ -1,5 +1,5 @@
 /** active = working on now · waiting = pending · planned = future work */
-export type ProjectStage = "active" | "waiting" | "planned" | "done";
+export type ProjectStage = "active" | "waiting" | "planned" | "done" | "cancelled";
 export type ProjectKind = "client" | "personal" | "studio";
 
 export interface ProjectTask {
@@ -21,6 +21,8 @@ export interface Project {
   /** One of PROJECT_CATEGORIES, or the owner's own words. */
   category?: string;
   client?: string;
+  /** The client has said yes. */
+  onBoard?: boolean;
   stage: ProjectStage;
   /** One short line: the next step, or what it is waiting for. */
   next?: string;
@@ -65,6 +67,7 @@ export interface ProjectPatch {
   kind?: ProjectKind;
   category?: string;
   client?: string;
+  onBoard?: boolean;
   stage?: ProjectStage;
   next?: string;
   due?: string;
@@ -84,6 +87,7 @@ export const PROJECT_STAGES: { id: ProjectStage; label: string }[] = [
   { id: "waiting", label: "Pending" },
   { id: "planned", label: "Future work" },
   { id: "done", label: "Done" },
+  { id: "cancelled", label: "Cancelled" },
 ];
 
 export const PROJECT_CATEGORIES = [

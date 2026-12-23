@@ -159,7 +159,7 @@ export function AdminProjectDrawer({
                     if (project && !on) void onSave({ id: project.id, stage: s.id });
                   }}
                   className={cn(
-                    "min-h-11 rounded-lg border text-sm transition-colors",
+                    "min-h-11 rounded-lg border text-sm transition-colors last:col-span-2",
                     on
                       ? "border-accent bg-accent/15 text-accent-soft"
                       : "border-white/15 text-obsidian-200 hover:border-white/30"
@@ -170,6 +170,33 @@ export function AdminProjectDrawer({
               );
             })}
           </div>
+
+          {project?.kind === "client" ? (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={Boolean(project.onBoard)}
+              disabled={busy}
+              onClick={() => void onSave({ id: project.id, onBoard: !project.onBoard })}
+              className="!mt-4 flex min-h-11 w-full items-center justify-between text-sm text-white disabled:opacity-60"
+            >
+              Client on board
+              <span
+                aria-hidden
+                className={cn(
+                  "relative h-6 w-11 rounded-full transition-colors",
+                  project.onBoard ? "bg-accent" : "bg-white/20"
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-obsidian-950 transition-transform",
+                    project.onBoard && "translate-x-5"
+                  )}
+                />
+              </span>
+            </button>
+          ) : null}
 
           {project ? (
             <div>

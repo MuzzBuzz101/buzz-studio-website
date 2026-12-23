@@ -13,7 +13,7 @@ import type {
   ProjectStage,
 } from "@/lib/project-types";
 import { PROJECT_CATEGORIES, PROJECT_STAGES, sideOf } from "@/lib/project-types";
-import { dueText, groupProjects, headline, isLate, startHere } from "@/lib/project-report";
+import { clientsOnBoard, dueText, groupProjects, headline, isLate, startHere } from "@/lib/project-report";
 import { cn } from "@/lib/utils";
 import { AdminProjectDrawer } from "./admin-project-drawer";
 import { formatRelativeTime } from "./admin-utils";
@@ -23,6 +23,7 @@ const STAGE_COLOR: Record<ProjectStage, string> = {
   waiting: "bg-[#e08a5b]",
   planned: "bg-white/35",
   done: "bg-white/15",
+  cancelled: "bg-red-300/50",
 };
 
 const SIDES: { id: "all" | ProjectSide; label: string }[] = [
@@ -67,7 +68,10 @@ export function ProjectCover({
 
 function Category({ project }: { project: Project }) {
   return project.category ? (
-    <span className="block text-xs text-accent-soft/80">{project.category}</span>
+    <span className="block text-xs text-accent-soft/80">
+      {project.category}
+      {project.kind === "client" && project.onBoard ? ", client on board" : ""}
+    </span>
   ) : null;
 }
 
@@ -154,6 +158,7 @@ export function AdminProjectsPanel({
   const shown = inSide(side).filter((p) => !picked || p.category === picked);
   const groups = groupProjects(shown);
   const first = startHere(shown);
+  const onBoard = clientsOnBoard(shown);
   const advice = book.advice;
   const ideas = (advice?.ideas ?? []).filter(
     (i) =>
@@ -234,11 +239,17 @@ export function AdminProjectsPanel({
           {total ? headline(shown) : "A clear desk."}
         </h2>
 
+        {onBoard ? (
+          <p className="mt-4 text-obsidian-200">
+            {onBoard} {onBoard === 1 ? "client" : "clients"} on board
+          </p>
+        ) : null}
+
         {total ? (
           <div className="mt-10">
             <div className="flex h-1 gap-1" aria-hidden>
               {PROJECT_STAGES.map((s) =>
-                groups[s.id].length ? (
+                groups[s.id].length && s.id !== "cancelled" ? (
                   <span
                     key={s.id}
                     className={cn("rounded-full", STAGE_COLOR[s.id])}
@@ -248,7 +259,9 @@ export function AdminProjectsPanel({
               )}
             </div>
             <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:gap-10">
-              {PROJECT_STAGES.map((s) => (
+              {PROJECT_STAGES.filter(
+                (s) => s.id !== "cancelled" || groups.cancelled.length
+              ).map((s) => (
                 <button
                   key={s.id}
                   type="button"
@@ -550,6 +563,25 @@ export function AdminProjectsPanel({
               {showAllDone ? "Show fewer" : `Show all ${groups.done.length}`}
             </button>
           ) : null}
+        </Section>
+      ) : null}
+
+      {groups.cancelled.length ? (
+        <Section stage="cancelled" count={groups.cancelled.length}>
+          <ul className="grid gap-x-12 md:grid-cols-2">
+            {groups.cancelled.map((p) => (
+              <li key={p.id} className="border-t border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setOpenId(p.id)}
+                  className="w-full py-4 text-left text-obsidian-300 transition-colors hover:text-white"
+                >
+                  <span className="block font-display text-lg">{p.title}</span>
+                  {p.next ? <span className="mt-0.5 block text-sm">{p.next}</span> : null}
+                </button>
+              </li>
+            ))}
+          </ul>
         </Section>
       ) : null}
 
