@@ -30,7 +30,7 @@ Your role:
 ${presence}
 
 Contact shortcuts:
-- SMS: ${siteConfig.sms} or ${siteConfig.sms2}
+- SMS: ${siteConfig.sms}
 - WhatsApp: ${siteConfig.whatsapp} or ${siteConfig.whatsapp2}
 - Email: ${siteConfig.email}`;
 }

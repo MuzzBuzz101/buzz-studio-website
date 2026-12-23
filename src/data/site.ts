@@ -17,12 +17,12 @@ export const siteConfig = {
   phone: "+90 539 138 73 74",
   /** E.164 digits for tel/sms links (no spaces). */
   phoneE164: "+905391387374",
-  sms: "sms:+905391387374",
+  /** Texts go to the second number; the first one is WhatsApp only. */
+  sms: "sms:+923199423530",
   whatsapp: "https://wa.me/905391387374",
   /** Second number, also on WhatsApp. */
   phone2: "+92 319 9423530",
   phone2E164: "+923199423530",
-  sms2: "sms:+923199423530",
   whatsapp2: "https://wa.me/923199423530",
   /** Shown where a place would go. The studio works internationally: no country. */
   location: "Working worldwide",
