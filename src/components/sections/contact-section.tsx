@@ -21,6 +21,12 @@ const quickLinks: {
     href: siteConfig.whatsapp,
     icon: MessageCircle,
   },
+  {
+    label: "WhatsApp",
+    detail: siteConfig.phone2,
+    href: siteConfig.whatsapp2,
+    icon: MessageCircle,
+  },
   { label: "Text", detail: siteConfig.phone, href: siteConfig.sms, icon: Smartphone },
   { label: "Text", detail: siteConfig.phone2, href: siteConfig.sms2, icon: Smartphone },
   { label: "Instagram", href: siteConfig.socials[0].href, icon: InstagramIcon },

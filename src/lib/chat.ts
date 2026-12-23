@@ -31,7 +31,7 @@ ${presence}
 
 Contact shortcuts:
 - SMS: ${siteConfig.sms} or ${siteConfig.sms2}
-- WhatsApp: ${siteConfig.whatsapp}
+- WhatsApp: ${siteConfig.whatsapp} or ${siteConfig.whatsapp2}
 - Email: ${siteConfig.email}`;
 }
 
