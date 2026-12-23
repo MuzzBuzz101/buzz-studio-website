@@ -6,6 +6,7 @@ import {
   Archive,
   Check,
   CheckCircle2,
+  Clapperboard,
   Copy,
   Mail,
   Search,
@@ -32,6 +33,8 @@ export function AdminOrdersPanel({
   orders,
   busy,
   gmail,
+  projectOrderIds,
+  onMakeProject,
   onSendReply,
   onStatusChange,
   onCopyEmail,
@@ -40,6 +43,8 @@ export function AdminOrdersPanel({
   orders: AdminOrder[];
   busy: boolean;
   gmail: GmailInfo | null;
+  projectOrderIds: string[];
+  onMakeProject: (order: AdminOrder) => Promise<void>;
   onSendReply: (id: string, subject: string, message: string) => Promise<boolean>;
   onStatusChange: (id: string, status: OrderStatus) => Promise<void>;
   onCopyEmail: (email: string) => void;
@@ -295,6 +300,17 @@ export function AdminOrdersPanel({
                       Restore
                     </Button>
                   )}
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || projectOrderIds.includes(selected.id)}
+                    onClick={() => void onMakeProject(selected)}
+                  >
+                    <Clapperboard className="h-3.5 w-3.5" />
+                    {projectOrderIds.includes(selected.id)
+                      ? "In your projects"
+                      : "Make it a project"}
+                  </Button>
                   <Button
                     size="sm"
                     variant="outline"

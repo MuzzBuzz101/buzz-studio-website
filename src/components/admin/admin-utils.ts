@@ -35,15 +35,25 @@ export function formatRelativeTime(iso: string) {
 }
 
 export const TAB_STORAGE_KEY = "buzz-admin-tab";
-export type AdminTab = "dashboard" | "orders" | "media";
+export type AdminTab = "dashboard" | "projects" | "orders" | "media";
+
+export function isAdminTab(value: string | null): value is AdminTab {
+  return (
+    value === "dashboard" ||
+    value === "projects" ||
+    value === "orders" ||
+    value === "media"
+  );
+}
 
 export function readStoredTab(): AdminTab {
   if (typeof window === "undefined") return "dashboard";
   try {
+    // The morning email links to ?tab=projects.
+    const linked = new URLSearchParams(window.location.search).get("tab");
+    if (isAdminTab(linked)) return linked;
     const value = sessionStorage.getItem(TAB_STORAGE_KEY);
-    if (value === "dashboard" || value === "media" || value === "orders") {
-      return value;
-    }
+    if (isAdminTab(value)) return value;
   } catch {
     /* ignore */
   }

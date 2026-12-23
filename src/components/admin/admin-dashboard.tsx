@@ -14,13 +14,16 @@ import type {
 } from "@/lib/admin-types";
 import type { AnalyticsSummary } from "@/lib/admin-store";
 import type { GmailInfo } from "@/lib/gmail";
+import type { ProjectBook, ProjectPatch } from "@/lib/project-types";
 import { AdminDashboardPanel } from "./admin-dashboard-panel";
 import { AdminMediaPanel } from "./admin-media-panel";
 import { AdminOrdersPanel } from "./admin-orders-panel";
+import { AdminProjectsPanel } from "./admin-projects-panel";
 import { AdminShell, type StorageInfo } from "./admin-shell";
 import { AdminToastProvider, useAdminToast } from "./admin-toast";
 import {
   type AdminTab,
+  isAdminTab,
   readStoredTab,
   writeStoredTab,
 } from "./admin-utils";
@@ -33,6 +36,7 @@ function AdminDashboardInner() {
   const [folders, setFolders] = useState<AdminFolder[]>([]);
   const [media, setMedia] = useState<AdminMedia[]>([]);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [book, setBook] = useState<ProjectBook | null>(null);
   const [gmail, setGmail] = useState<GmailInfo | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
@@ -54,18 +58,20 @@ function AdminDashboardInner() {
 
   const loadAll = useCallback(async () => {
     setError(null);
-    const [foldersRes, mediaRes, ordersRes, analyticsRes] = await Promise.all([
+    const [foldersRes, mediaRes, ordersRes, analyticsRes, projectsRes] = await Promise.all([
       fetch("/api/admin/folders"),
       fetch("/api/admin/media"),
       fetch("/api/admin/orders"),
       fetch("/api/admin/analytics"),
+      fetch("/api/admin/projects"),
     ]);
 
     if (
       foldersRes.status === 401 ||
       mediaRes.status === 401 ||
       ordersRes.status === 401 ||
-      analyticsRes.status === 401
+      analyticsRes.status === 401 ||
+      projectsRes.status === 401
     ) {
       router.replace("/admin/login");
       return;
@@ -91,6 +97,10 @@ function AdminDashboardInner() {
       error?: string;
     };
 
+    const projectsData = (await projectsRes.json()) as ProjectBook & {
+      error?: string;
+    };
+
     if (!foldersRes.ok) {
       throw new Error(foldersData.error || "Failed to load folders.");
     }
@@ -104,6 +114,11 @@ function AdminDashboardInner() {
       throw new Error(analyticsData.error || "Failed to load analytics.");
     }
 
+    if (!projectsRes.ok) {
+      throw new Error(projectsData.error || "Failed to load projects.");
+    }
+
+    setBook(projectsData);
     setFolders(foldersData.folders || []);
     setMedia(mediaData.media || []);
     setOrders(ordersData.orders || []);
@@ -366,6 +381,61 @@ function AdminDashboardInner() {
     }
   }
 
+  async function changeProjects(
+    init: RequestInit,
+    query = ""
+  ): Promise<(ProjectBook & { changedId?: string }) | null> {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/admin/projects${query}`, {
+        headers: { "Content-Type": "application/json" },
+        ...init,
+      });
+      if (res.status === 401) {
+        router.replace("/admin/login");
+        return null;
+      }
+      const data = (await res.json()) as ProjectBook & {
+        changedId?: string;
+        error?: string;
+      };
+      if (!res.ok) throw new Error(data.error || "Could not save.");
+      setBook({
+        projects: data.projects,
+        report: data.report,
+        advice: data.advice,
+      });
+      return data;
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not save.", "error");
+      return null;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveProject(patch: ProjectPatch): Promise<string | null> {
+    const data = await changeProjects({
+      method: "POST",
+      body: JSON.stringify(patch),
+    });
+    return data?.changedId ?? null;
+  }
+
+  async function orderToProject(order: AdminOrder) {
+    const id = await saveProject({
+      orderId: order.id,
+      title: order.inquiryType ? `${order.name}, ${order.inquiryType}` : order.name,
+      client: order.name,
+      kind: "client",
+      stage: "planned",
+      next: "Reply to the client and agree the brief",
+      note: order.message || "Came in through the website",
+    });
+    if (id) toast("Added to your projects");
+  }
+
   async function copyEmail(email: string) {
     try {
       await navigator.clipboard.writeText(email);
@@ -376,12 +446,7 @@ function AdminDashboardInner() {
   }
 
   function onTabChange(value: string) {
-    const next: AdminTab =
-      value === "orders"
-        ? "orders"
-        : value === "media"
-          ? "media"
-          : "dashboard";
+    const next: AdminTab = isAdminTab(value) ? value : "dashboard";
     setTab(next);
     writeStoredTab(next);
   }
@@ -414,9 +479,10 @@ function AdminDashboardInner() {
           className="mt-8 space-y-8"
         >
           <Tabs value={tab} onValueChange={onTabChange}>
-            <TabsList className="border-accent/15 bg-obsidian-950/50">
-              <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-              <TabsTrigger value="orders">
+            <TabsList className="max-w-full gap-0 overflow-x-auto sm:gap-1 border-accent/15 bg-obsidian-950/50">
+              <TabsTrigger value="dashboard" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">Dashboard</TabsTrigger>
+              <TabsTrigger value="projects" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">Projects</TabsTrigger>
+              <TabsTrigger value="orders" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">
                 Orders
                 {pendingCount > 0 ? (
                   <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-obsidian-950">
@@ -424,7 +490,7 @@ function AdminDashboardInner() {
                   </span>
                 ) : null}
               </TabsTrigger>
-              <TabsTrigger value="media">Media</TabsTrigger>
+              <TabsTrigger value="media" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">Media</TabsTrigger>
             </TabsList>
 
             <div className="mt-8">
@@ -443,6 +509,26 @@ function AdminDashboardInner() {
                       onOpenOrders={() => {
                         setTab("orders");
                         writeStoredTab("orders");
+                      }}
+                    />
+                  ) : tab === "projects" ? (
+                    <AdminProjectsPanel
+                      book={book ?? { projects: [], report: { enabled: true } }}
+                      busy={busy}
+                      onSave={saveProject}
+                      onDelete={async (id) =>
+                        Boolean(
+                          await changeProjects(
+                            { method: "DELETE" },
+                            `?id=${encodeURIComponent(id)}`
+                          )
+                        )
+                      }
+                      onReportChange={async (reportEnabled) => {
+                        await changeProjects({
+                          method: "PATCH",
+                          body: JSON.stringify({ reportEnabled }),
+                        });
                       }}
                     />
                   ) : tab === "media" ? (
@@ -464,6 +550,10 @@ function AdminDashboardInner() {
                       orders={orders}
                       busy={busy}
                       gmail={gmail}
+                      projectOrderIds={(book?.projects ?? []).flatMap((p) =>
+                        p.orderId ? [p.orderId] : []
+                      )}
+                      onMakeProject={orderToProject}
                       onSendReply={sendReply}
                       onStatusChange={setOrderStatus}
                       onCopyEmail={copyEmail}
