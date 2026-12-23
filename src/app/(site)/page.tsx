@@ -24,7 +24,7 @@ const businessData = {
   url: siteConfig.url,
   image: `${siteConfig.url}/images/share.jpg`,
   email: siteConfig.email,
-  telephone: siteConfig.phoneE164,
+  telephone: [siteConfig.phoneE164, siteConfig.phone2E164],
   founder: { "@type": "Person", name: siteConfig.ownerName },
   areaServed: "Worldwide",
   sameAs: siteConfig.socials.map((social) => social.href),

@@ -1,6 +1,7 @@
 import { siteConfig } from "@/data/site";
 import type { AdminOrder } from "@/lib/admin-types";
 import { getGmailInfo, sendGmail } from "@/lib/gmail";
+import { formatVideoLength } from "@/lib/utils";
 
 /** The client is waiting for the form to finish, so a slow Gmail is not waited for. */
 const MAX_WAIT_MS = 7_000;
@@ -11,7 +12,7 @@ function orderAlertText(order: AdminOrder): string {
     `Email: ${order.email}`,
     order.phone ? `Phone: ${order.phone}` : null,
     order.inquiryType ? `Project: ${order.inquiryType}` : null,
-    order.videoLength ? `Video length: ${order.videoLength} min` : null,
+    order.videoLength ? `Video length: ${formatVideoLength(order.videoLength)}` : null,
     "",
     order.message || "No message.",
     "",

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AdminOrder, OrderStatus } from "@/lib/admin-types";
-import { cn } from "@/lib/utils";
+import { cn, formatVideoLength } from "@/lib/utils";
 import type { GmailInfo } from "@/lib/gmail";
 import { AdminReplyBox } from "./admin-reply-box";
 import { formatDate, formatRelativeTime, orderStatusLabel } from "./admin-utils";
@@ -342,7 +342,7 @@ export function AdminOrdersPanel({
                     </dt>
                     <dd className="mt-2 text-sm text-white">
                       {selected.videoLength
-                        ? `${selected.videoLength} min`
+                        ? formatVideoLength(selected.videoLength)
                         : "—"}
                     </dd>
                   </div>

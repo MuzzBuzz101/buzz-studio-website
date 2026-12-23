@@ -485,7 +485,7 @@ export function RetainerSection() {
                 &ldquo;{c.proof.quote}&rdquo;
               </blockquote>
               <p className="mt-8 text-sm text-obsidian-200">
-                <span className="text-white">{c.proof.client}</span>
+                <span className="text-white">{c.proof.speaker}</span>
                 <span className="text-obsidian-500"> — </span>
                 {c.proof.engagement}
               </p>

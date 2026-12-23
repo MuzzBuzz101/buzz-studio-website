@@ -19,6 +19,10 @@ export const siteConfig = {
   phoneE164: "+905391387374",
   sms: "sms:+905391387374",
   whatsapp: "https://wa.me/905391387374",
+  /** Second number. Text only here until it is confirmed to be on WhatsApp. */
+  phone2: "+92 319 9423530",
+  phone2E164: "+923199423530",
+  sms2: "sms:+923199423530",
   /** Shown where a place would go. The studio works internationally: no country. */
   location: "Working worldwide",
   socials: [

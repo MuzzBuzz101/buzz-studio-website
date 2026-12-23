@@ -147,6 +147,7 @@ export const retainerContent = {
     quote:
       "Continuous F&B visuals that lifted engagement and sharpened brand perception—without hiring an in-house crew.",
     client: "Lombard & Walk Of Fame",
+    speaker: "Owner, Lombard & Walk Of Fame",
     engagement: "Monthly Content Retainer",
     href: "/work/lombard-walk-of-fame-cafe",
     cover: "/images/projects/lombard-walk-of-fame-cafe/cover.jpg",

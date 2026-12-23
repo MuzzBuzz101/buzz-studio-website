@@ -8,15 +8,33 @@ import { InstagramIcon, LinkedInIcon } from "@/components/ui/brand-icons";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { inquiryTypes, siteConfig } from "@/data/site";
 
-const quickLinks = [
+const quickLinks: {
+  label: string;
+  detail?: string;
+  href: string;
+  icon: React.ElementType;
+}[] = [
   { label: "Email", href: `mailto:${siteConfig.email}`, icon: Mail },
-  { label: "Text", href: siteConfig.sms, icon: Smartphone },
-  { label: "WhatsApp", href: siteConfig.whatsapp, icon: MessageCircle },
+  {
+    label: "WhatsApp",
+    detail: siteConfig.phone,
+    href: siteConfig.whatsapp,
+    icon: MessageCircle,
+  },
+  { label: "Text", detail: siteConfig.phone, href: siteConfig.sms, icon: Smartphone },
+  { label: "Text", detail: siteConfig.phone2, href: siteConfig.sms2, icon: Smartphone },
   { label: "Instagram", href: siteConfig.socials[0].href, icon: InstagramIcon },
   { label: "LinkedIn", href: siteConfig.socials[1].href, icon: LinkedInIcon },
 ];
 
+const lengthUnits = [
+  { value: "seconds", label: "Seconds" },
+  { value: "minutes", label: "Minutes" },
+  { value: "hours", label: "Hours" },
+];
+
 export function ContactSection() {
+  const [lengthUnit, setLengthUnit] = useState("minutes");
   const [projectType, setProjectType] = useState<string | undefined>(undefined);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle"
@@ -32,7 +50,7 @@ export function ContactSection() {
     const durationRaw = form.get("duration");
     const duration =
       durationRaw != null && String(durationRaw).trim()
-        ? String(durationRaw).trim()
+        ? `${String(durationRaw).trim()} ${lengthUnit}`
         : undefined;
     const message = String(form.get("message") || "").trim();
 
@@ -62,6 +80,7 @@ export function ContactSection() {
       setStatus("success");
       formEl.reset();
       setProjectType(undefined);
+      setLengthUnit("minutes");
     } catch (err) {
       setStatus("error");
       setErrorMessage(
@@ -94,7 +113,7 @@ export function ContactSection() {
             <div className="mt-12 flex flex-col gap-3">
               {quickLinks.map((link) => (
                 <a
-                  key={link.label}
+                  key={link.href}
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
@@ -104,6 +123,11 @@ export function ContactSection() {
                   <span className="flex items-center gap-3">
                     <link.icon className="h-4 w-4" />
                     {link.label}
+                    {link.detail ? (
+                      <span className="text-sm tabular-nums text-obsidian-400">
+                        {link.detail}
+                      </span>
+                    ) : null}
                   </span>
                   <ArrowUpRight className="h-4 w-4 -translate-y-0.5 translate-x-0 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
                 </a>
@@ -180,18 +204,32 @@ export function ContactSection() {
                   </div>
                   <div className="flex flex-col gap-2 sm:col-span-2">
                     <label htmlFor="duration" className="text-xs uppercase tracking-widest2 text-obsidian-400">
-                      Estimated Video Length (minutes)
+                      Estimated Video Length
                     </label>
-                    <input
-                      id="duration"
-                      name="duration"
-                      type="number"
-                      min={1}
-                      step={1}
-                      inputMode="numeric"
-                      placeholder="e.g. 3"
-                      className="h-14 rounded-lg border border-white/15 bg-white/[0.02] px-4 text-sm text-white placeholder:text-obsidian-500 focus:outline-none focus:ring-1 focus:ring-white/40"
-                    />
+                    <div className="grid grid-cols-[minmax(0,1fr)_minmax(8.5rem,0.6fr)] gap-3">
+                      <input
+                        id="duration"
+                        name="duration"
+                        type="number"
+                        min={0.1}
+                        step="any"
+                        inputMode="decimal"
+                        placeholder={lengthUnit === "seconds" ? "e.g. 30" : "e.g. 3"}
+                        className="h-14 min-w-0 rounded-lg border border-white/15 bg-white/[0.02] px-4 text-sm text-white placeholder:text-obsidian-500 focus:outline-none focus:ring-1 focus:ring-white/40"
+                      />
+                      <Select value={lengthUnit} onValueChange={setLengthUnit}>
+                        <SelectTrigger aria-label="Unit for the video length">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {lengthUnits.map((unit) => (
+                            <SelectItem key={unit.value} value={unit.value}>
+                              {unit.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                   <div className="flex flex-col gap-2 sm:col-span-2">
                     <label htmlFor="message" className="text-xs uppercase tracking-widest2 text-obsidian-400">
