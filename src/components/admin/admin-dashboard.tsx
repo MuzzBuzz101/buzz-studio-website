@@ -19,6 +19,7 @@ import { AdminDashboardPanel } from "./admin-dashboard-panel";
 import { AdminMediaPanel } from "./admin-media-panel";
 import { AdminOrdersPanel } from "./admin-orders-panel";
 import { AdminProjectsPanel } from "./admin-projects-panel";
+import { AdminSheetsPanel } from "./admin-sheets-panel";
 import { AdminShell, type StorageInfo } from "./admin-shell";
 import { AdminToastProvider, useAdminToast } from "./admin-toast";
 import {
@@ -43,6 +44,7 @@ function AdminDashboardInner() {
   const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [sheetsKey, setSheetsKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState<{
@@ -182,6 +184,7 @@ function AdminDashboardInner() {
     setRefreshing(true);
     try {
       await loadAll();
+      setSheetsKey((n) => n + 1);
       toast("Desk refreshed");
     } catch (err) {
       const message =
@@ -482,6 +485,7 @@ function AdminDashboardInner() {
             <TabsList className="max-w-full gap-0 overflow-x-auto sm:gap-1 border-accent/15 bg-obsidian-950/50">
               <TabsTrigger value="dashboard" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">Dashboard</TabsTrigger>
               <TabsTrigger value="projects" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">Projects</TabsTrigger>
+              <TabsTrigger value="sheets" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">Sheets</TabsTrigger>
               <TabsTrigger value="orders" className="px-2.5 text-[13px] tracking-normal sm:px-6 sm:text-sm sm:tracking-wide">
                 Orders
                 {pendingCount > 0 ? (
@@ -531,6 +535,8 @@ function AdminDashboardInner() {
                         });
                       }}
                     />
+                  ) : tab === "sheets" ? (
+                    <AdminSheetsPanel key={sheetsKey} />
                   ) : tab === "media" ? (
                     <AdminMediaPanel
                       folders={folders}

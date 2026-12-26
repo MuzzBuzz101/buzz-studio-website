@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getProjectBook, ProjectInputError, saveAdvice, saveCover, saveProjects } from "@/lib/project-store";
 import { isFromStudio } from "@/lib/project-sync";
+import { fillEmptySheets, SheetInputError } from "@/lib/sheet-store";
 import type { ProjectPatch, StudioAdvice } from "@/lib/project-types";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +9,7 @@ export const runtime = "nodejs";
 
 const MAX_BODY = 1_000_000;
 
-/** Signed updates from the studio computer. Projects only, and it cannot delete. */
+/** Signed updates from the studio computer. Projects, and the first filling of empty sheets. It cannot delete or read the sheets. */
 export async function POST(request: Request) {
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) {
     return NextResponse.json({ error: "Too large." }, { status: 413 });
@@ -26,7 +27,14 @@ export async function POST(request: Request) {
       save?: ProjectPatch[];
       advice?: Partial<StudioAdvice>;
       cover?: { id: string; jpeg: string };
+      fillSheets?: Record<string, unknown>[];
     };
+    if (Array.isArray(body.fillSheets)) {
+      const book = await fillEmptySheets(body.fillSheets);
+      return NextResponse.json({
+        filled: { work: book.work.length, gear: book.gear.length, leads: book.leads.length },
+      });
+    }
     if (body.cover) {
       return NextResponse.json({ project: await saveCover(body.cover.id, body.cover.jpeg) });
     }
@@ -39,8 +47,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ book: await getProjectBook() });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof ProjectInputError ? err.message : "Nothing was saved." },
-      { status: err instanceof ProjectInputError ? 400 : 500 }
+      { error: err instanceof ProjectInputError || err instanceof SheetInputError ? err.message : "Nothing was saved." },
+      { status: err instanceof ProjectInputError || err instanceof SheetInputError ? 400 : 500 }
     );
   }
 }

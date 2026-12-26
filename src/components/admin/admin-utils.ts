@@ -35,12 +35,13 @@ export function formatRelativeTime(iso: string) {
 }
 
 export const TAB_STORAGE_KEY = "buzz-admin-tab";
-export type AdminTab = "dashboard" | "projects" | "orders" | "media";
+export type AdminTab = "dashboard" | "projects" | "sheets" | "orders" | "media";
 
 export function isAdminTab(value: string | null): value is AdminTab {
   return (
     value === "dashboard" ||
     value === "projects" ||
+    value === "sheets" ||
     value === "orders" ||
     value === "media"
   );
