@@ -11,6 +11,21 @@ const nextConfig = {
       },
     ],
   },
+  // Films, photos and code of the public website. site.js and site.css carry a
+  // version in their address, so visitors always get the newest one.
+  async headers() {
+    return [
+      {
+        source: "/s/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },

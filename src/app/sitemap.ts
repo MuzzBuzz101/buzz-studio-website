@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getAllSlugs } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import site from "@/generated/pages.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: siteConfig.url },
-    ...getAllSlugs().map((slug) => ({ url: `${siteConfig.url}/work/${slug}` })),
-  ];
+  return Object.keys(site.pages)
+    .filter((path) => path.startsWith("/"))
+    .map((path) => ({ url: siteConfig.url + (path === "/" ? "" : path) }));
 }
