@@ -4,6 +4,8 @@ const $$=(s,e=document)=>[...e.querySelectorAll(s)];let L=null,raf=0,io=null,sti
 export const glide=reduce=>{still=reduce;if(reduce||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;L=new Lenis({lerp:.115,wheelMultiplier:1,smoothWheel:true,syncTouch:false,prevent:n=>n.closest?.('#box,select,textarea')!=null});
  const t=n=>{L.raf(n);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)};
 export const jump=y=>{if(L){L.resize();L.scrollTo(y,{immediate:true,force:true})}scrollTo(0,y)};
+/* a longer glide, for going to a slide */
+export const sweep=y=>{if(L)L.scrollTo(y,{duration:1.1,easing:t=>1-(1-t)**4});else scrollTo({top:y,behavior:still?'auto':'smooth'})};
 export const hold=on=>{if(L)on?L.stop():L.start()};
 /* words sit in small windows; each line comes up a moment after the one above */
 const split=h=>{if(h.dataset.cut)return;h.dataset.cut=1;const walk=document.createTreeWalker(h,4),T=[];while(walk.nextNode())T.push(walk.currentNode);
