@@ -24,6 +24,10 @@ export async function sendGmail(input: {
   to: string;
   subject: string;
   message: string;
+  /** The designed version. The plain message is still sent beside it. */
+  html?: string;
+  /** Shown inside the designed version as cid:… */
+  picture?: { cid: string; jpeg: Uint8Array };
   replyTo?: string;
 }): Promise<void> {
   const login = gmailLogin();
@@ -48,6 +52,20 @@ export async function sendGmail(input: {
         : {}),
       subject: input.subject,
       text: input.message,
+      ...(input.html ? { html: input.html } : {}),
+      ...(input.picture
+        ? {
+            attachments: [
+              {
+                filename: "today.jpg",
+                content: Buffer.from(input.picture.jpeg),
+                contentType: "image/jpeg",
+                contentDisposition: "inline" as const,
+                cid: input.picture.cid,
+              },
+            ],
+          }
+        : {}),
     });
   } catch (err) {
     const code = (err as { code?: string }).code;

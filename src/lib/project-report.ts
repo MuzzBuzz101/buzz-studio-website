@@ -1,10 +1,8 @@
-import type { Project, ProjectBook } from "@/lib/project-types";
-import { sideOf } from "@/lib/project-types";
+import type { Project } from "@/lib/project-types";
 
 /** The studio's working day, five hours ahead of UTC. */
 const STUDIO_OFFSET_MS = 5 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
-const QUIET_DAYS = 5;
 
 export function studioDay(date = new Date()): string {
   return new Date(date.getTime() + STUDIO_OFFSET_MS).toISOString().slice(0, 10);
@@ -103,94 +101,11 @@ export function startHere(
 
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
-/** The one sentence at the top of the page and of the email. */
+/** The one sentence at the top of the page. */
 export function headline(projects: Project[]): string {
   const { active, waiting } = groupProjects(projects);
   const word = (n: number) => WORDS[n] ?? String(n);
   const first = `${word(active.length)} ${active.length === 1 ? "project" : "projects"} in motion`;
   if (!waiting.length) return `${first}, nothing pending.`;
   return `${first}, ${word(waiting.length).toLowerCase()} pending.`;
-}
-
-function row(project: Project, now: Date): string {
-  const extra = [
-    dueText(project, now),
-    project.tasks.length
-      ? `${project.tasks.filter((t) => t.done).length} of ${project.tasks.length} steps done`
-      : null,
-  ].filter(Boolean);
-  const name = project.category ? `${project.title} (${project.category})` : project.title;
-  return [
-    `• ${name}${extra.length ? `, ${extra.join(", ").toLowerCase()}` : ""}`,
-    project.next ? `   ${project.next}` : null,
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
-export function buildReport(
-  book: ProjectBook,
-  newOrders: number,
-  adminUrl: string,
-  now = new Date()
-): { subject: string; message: string } {
-  const groups = groupProjects(book.projects);
-  const weekAgo = new Date(now.getTime() - 7 * DAY_MS).toISOString();
-  const onBoard = clientsOnBoard(book.projects);
-  const quiet = groups.active.filter(
-    (p) => now.getTime() - Date.parse(p.updatedAt) > QUIET_DAYS * DAY_MS
-  );
-  const section = (name: string, list: Project[], max = 12) =>
-    list.length
-      ? [
-          `${name} (${list.length})`,
-          ...list.slice(0, max).map((p) => row(p, now)),
-          ...(list.length > max ? [`• and ${list.length - max} more`] : []),
-          "",
-        ]
-      : [];
-
-  const side = (name: string, projects: Project[]) => {
-    const g = groupProjects(projects);
-    const body = [
-      ...section("Working on now", g.active),
-      ...section("Pending", g.waiting),
-      ...section("Future work", g.planned, 6),
-      ...section(
-        "Done in the last 7 days",
-        g.done.filter((p) => (p.doneAt ?? "") >= weekAgo)
-      ),
-    ];
-    return body.length ? [`=== ${name} ===`, "", ...body] : [];
-  };
-
-  return {
-    subject: `Your projects today: ${groups.active.length} active, ${groups.waiting.length} pending`,
-    message: [
-      headline(book.projects),
-      ...(onBoard ? [`${onBoard} ${onBoard === 1 ? "client" : "clients"} on board.`] : []),
-      "",
-      ...(newOrders
-        ? [`${newOrders} new ${newOrders === 1 ? "order is" : "orders are"} waiting for a reply.`, ""]
-        : []),
-      ...(startHere(book.projects, now).length
-        ? [
-            "=== START HERE ===",
-            "",
-            ...startHere(book.projects, now).map(
-              ({ project, reason }, i) =>
-                `${i + 1}. ${project.title}: ${reason}${project.next ? ` ${project.next}` : ""}`
-            ),
-            "",
-          ]
-        : []),
-      ...side("CLIENT WORK", book.projects.filter((p) => sideOf(p) === "client")),
-      ...side("MY WORK", book.projects.filter((p) => sideOf(p) === "mine")),
-      ...(quiet.length
-        ? [`No movement for ${QUIET_DAYS} days or more: ${quiet.map((p) => p.title).join(", ")}.`, ""]
-        : []),
-      `Open your projects: ${adminUrl}`,
-      "To stop this email, switch off Morning email on that page.",
-    ].join("\n"),
-  };
 }

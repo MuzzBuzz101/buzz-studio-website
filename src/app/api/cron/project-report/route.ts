@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { siteConfig } from "@/data/site";
 import { listOrders } from "@/lib/admin-store";
 import { getGmailInfo, sendGmail } from "@/lib/gmail";
-import { buildReport, studioDay } from "@/lib/project-report";
-import { claimReport, releaseReport } from "@/lib/project-store";
+import { HERO_CID, planMorning, renderMorning } from "@/lib/morning-email";
+import { studioDay } from "@/lib/project-report";
+import { claimReport, readCover, releaseReport } from "@/lib/project-store";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -29,12 +30,16 @@ export async function GET(request: Request) {
     if (!book) return NextResponse.json({ ok: true });
     try {
       const orders = await listOrders();
-      const report = buildReport(
-        book,
-        orders.filter((o) => o.status === "new").length,
-        `${siteConfig.url}/admin?tab=projects`
-      );
-      await sendGmail({ to: gmail.address, ...report });
+      const plan = planMorning(book, orders.filter((o) => o.status === "new").length);
+      // A missing picture must never stop the email.
+      const jpeg = plan.hero?.cover
+        ? await readCover(plan.hero.id, plan.hero.cover).catch(() => null)
+        : null;
+      await sendGmail({
+        to: gmail.address,
+        ...renderMorning(plan, `${siteConfig.url}/admin`, Boolean(jpeg)),
+        ...(jpeg ? { picture: { cid: HERO_CID, jpeg } } : {}),
+      });
     } catch (err) {
       await releaseReport(today);
       throw err;
