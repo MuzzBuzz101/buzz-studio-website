@@ -1,7 +1,7 @@
 import{projects as P,stills}from'./data.js';import{SERVICES as SV}from'./services.js';import{watch,start}from'./count.js';import{animate}from'./icons.js';import{camera,dim}from'./end.js';import{portraitGlass}from'./glass.js';import{glide,jump,hold,dress,title,bar,peek}from'./motion.js';
 import{env,esc,view}from'./pages.js';import{route,url,ours,old,title as title_}from'./routes.js';import{chat}from'./chat.js';import{slides,turnTo}from'./deck.js';
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],app=$('#app'),top_=$('#top'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,tallScreen=()=>innerWidth<innerHeight;env.tall=tallScreen;history.scrollRestoration='manual';
-const GROUND={home:'#0e101b',work:'#0e101b',photos:'#160d12',services:'#0a1517',monthly:'#0f1013',restaurants:'#17110e',about:'#101112',contact:'#0d1410'};
+const GROUND={home:'#0e101b',work:'#0e101b',photos:'#160d12',services:'#0a1517',monthly:'#0f1013',restaurants:'#17110e',about:'#101112',contact:'#140d0e'};
 /* visits and film plays, for the numbers in the admin */
 const track=(event,more)=>{try{fetch('/api/analytics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,...more}),keepalive:true}).catch(()=>{})}catch{}};
 let seenPath='';const seePage=()=>{if(seenPath!==location.pathname){seenPath=location.pathname;track('pageview',{path:seenPath})}};
