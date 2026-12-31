@@ -48,7 +48,7 @@ const business = {
 };
 
 const FONT =
-  "https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Instrument+Serif:ital@1&family=Jost:wght@300;400;500&display=swap";
 
 /** The Buzz logo: the B cut by a Z is the first letter of the name. Same drawing as web/src/mark.js. */
 const LOGO =

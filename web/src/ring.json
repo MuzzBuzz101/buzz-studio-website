@@ -1,0 +1,380 @@
+[
+{
+"k": "fashion-01",
+"t": "Warm light",
+"w": "Portrait",
+"l": "Small lights behind, one warm light on the face.",
+"to": "photos-fashion",
+"p": [
+[
+"Warm wall",
+"#f6dabf",
+0.785,
+0.15
+],
+[
+"Black hair",
+"#071523",
+0.55,
+0.36
+],
+[
+"Tree lights",
+"#863b34",
+0.076,
+0.85
+],
+[
+"Wool",
+"#dbb690",
+0.62,
+0.9
+]
+]
+},
+{
+"k": "food-02",
+"t": "Chicken and fries",
+"w": "Menu photo for Big Bites",
+"l": "Shot close on dark wood, so all the color stays on the food.",
+"to": "photos-food",
+"p": [
+[
+"Crisp chicken",
+"#9a3f10",
+0.118,
+0.395
+],
+[
+"Bread",
+"#daa76c",
+0.917,
+0.55
+],
+[
+"Golden fries",
+"#de9113",
+0.514,
+0.72
+],
+[
+"Dark wood",
+"#0b0202",
+0.12,
+0.945
+]
+]
+},
+{
+"k": "shawn-x-music-video-11",
+"t": "Shawn X",
+"w": "From the music video shoot",
+"l": "Black on grey stone. You see the shape and the shine first.",
+"to": "work-shawn-x-music-video",
+"p": [
+[
+"Light stone",
+"#a7b7c1",
+0.319,
+0.11
+],
+[
+"Blue stone",
+"#35505f",
+0.778,
+0.18
+],
+[
+"Black leather",
+"#08170c",
+0.375,
+0.515
+]
+]
+},
+{
+"k": "fashion-18",
+"t": "Guitar in the flowers",
+"w": "Portrait",
+"l": "Yellow flowers in front of dark blue trees.",
+"to": "photos-fashion",
+"p": [
+[
+"Blue trees",
+"#172d3d",
+0.438,
+0.28
+],
+[
+"Yellow flowers",
+"#f0da75",
+0.312,
+0.59
+],
+[
+"Green stems",
+"#597f41",
+0.875,
+0.735
+],
+[
+"Guitar wood",
+"#8a342b",
+0.84,
+0.875
+]
+]
+},
+{
+"k": "ladre-lookbook-02",
+"t": "LADRE lookbook",
+"w": "Fashion",
+"l": "A dark outfit against pale mint.",
+"to": "work-ladre-lookbook",
+"p": [
+[
+"Pale mint",
+"#b3ebe6",
+0.125,
+0.115
+],
+[
+"Dark cotton",
+"#2a2c3c",
+0.458,
+0.38
+],
+[
+"Denim",
+"#4e666e",
+0.44,
+0.52
+]
+]
+},
+{
+"k": "events-28",
+"t": "Last light",
+"w": "Graduation portrait",
+"l": "The sun is behind, and the gown still stays blue.",
+"to": "photos-events",
+"p": [
+[
+"Low sun",
+"#daa84c",
+0.333,
+0.4
+],
+[
+"Bronze shade",
+"#95602c",
+0.389,
+0.225
+],
+[
+"Dark column",
+"#513f2e",
+0.75,
+0.24
+],
+[
+"Blue gown",
+"#084a66",
+0.6,
+0.88
+]
+]
+},
+{
+"k": "fashion-25",
+"t": "The fan",
+"w": "Portrait",
+"l": "Cream and black, with red only on the lips and the flowers.",
+"to": "photos-fashion",
+"p": [
+[
+"Cream wall",
+"#efebce",
+0.91,
+0.06
+],
+[
+"Fan lace",
+"#8f9184",
+0.13,
+0.62
+],
+[
+"Red lips",
+"#c36e67",
+0.445,
+0.7
+],
+[
+"Copper hair",
+"#d5ae85",
+0.375,
+0.86
+]
+]
+},
+{
+"k": "lombard-walk-of-fame-cafe-03",
+"t": "Late dinner",
+"w": "Lombard & Walk Of Fame",
+"l": "The room stays dark, so the plate is the brightest thing.",
+"to": "work-lombard-walk-of-fame-cafe",
+"p": [
+[
+"Black leather",
+"#272119",
+0.59,
+0.58
+],
+[
+"Warm table",
+"#7c4f10",
+0.069,
+0.8
+],
+[
+"Golden fries",
+"#eacc47",
+0.604,
+0.89
+]
+]
+},
+{
+"k": "fashion-13",
+"t": "The red shirt",
+"w": "Studio portrait",
+"l": "One strong color, and everything around it stays quiet.",
+"to": "photos-fashion",
+"p": [
+[
+"Studio white",
+"#f1ece0",
+0.854,
+0.095
+],
+[
+"Black hair",
+"#1c1f26",
+0.42,
+0.33
+],
+[
+"Red shirt",
+"#e96f63",
+0.6,
+0.41
+],
+[
+"Cream trousers",
+"#dfd5c0",
+0.44,
+0.8
+]
+]
+},
+{
+"k": "shawn-x-music-video-08",
+"t": "Shawn X",
+"w": "From the music video shoot",
+"l": "White on a deep blue sky.",
+"to": "work-shawn-x-music-video",
+"p": [
+[
+"Blue sky",
+"#3b91ad",
+0.479,
+0.1
+],
+[
+"White shirt",
+"#f2eddf",
+0.46,
+0.36
+],
+[
+"Washed denim",
+"#6d7a76",
+0.431,
+0.58
+],
+[
+"Dark trees",
+"#031622",
+0.806,
+0.615
+]
+]
+},
+{
+"k": "fashion-08",
+"t": "White dress",
+"w": "Portrait",
+"l": "A pale dress in dry grass, and red hair as the one strong color.",
+"to": "photos-fashion",
+"p": [
+[
+"Pale sky",
+"#93ced7",
+0.326,
+0.12
+],
+[
+"Red hair",
+"#6a2342",
+0.44,
+0.4
+],
+[
+"White dress",
+"#eff4e3",
+0.451,
+0.73
+],
+[
+"Dry grass",
+"#d6b57e",
+0.097,
+0.89
+]
+]
+},
+{
+"k": "events-12",
+"t": "The blue gown",
+"w": "Graduation photo",
+"l": "Blue against an orange evening. The two make each other stronger.",
+"to": "photos-events",
+"p": [
+[
+"Orange sky",
+"#f0c788",
+0.903,
+0.345
+],
+[
+"Deep blue",
+"#032257",
+0.674,
+0.665
+],
+[
+"Bright blue",
+"#03aac3",
+0.458,
+0.755
+],
+[
+"Night grass",
+"#07161e",
+0.083,
+0.695
+]
+]
+}
+]

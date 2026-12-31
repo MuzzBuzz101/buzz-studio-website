@@ -33,4 +33,10 @@ export const SERVICES=[
  get:[['Event film','Arrivals, speeches and dancing in one film'],['Graduation portraits','Around campus and at golden hour'],['Short video','A recap for each graduate'],['Groups','Friends, together and one by one']],
  work:['birthday-event','graduation-portraits'],
  pics:['events-10','events-28','events-14','events-11','events-35','events-06','events-15','events-08'],
- qa:[['Can you shoot many graduates in one season?','Yes. I have done 15 to 20 graduates in each graduation season.'],['Do you stay for the whole event?','Yes, I can cover it from the arrivals to the dance floor.'],['Photos, video or both?','Both, if you want. Graduates usually got portraits and a short video.']]}];
+ qa:[['Can you shoot many graduates in one season?','Yes. I have done 15 to 20 graduates in each graduation season.'],['Do you stay for the whole event?','Yes, I can cover it from the arrivals to the dance floor.'],['Photos, video or both?','Both, if you want. Graduates usually got portraits and a short video.']]},
+{id:'brand',go:'See how it works',name:'Personal branding',short:'Personal branding',film:'who-a',alt:'Syed by the sea in a white sweater',ask:'Personal branding',
+ lead:'Films about the person behind the work.',
+ text:'Buzz Studio makes short films for people who are the face of their work. I plan what people should remember about you, film you in your real week, and give every reel the same look.',
+ get:[['A plan','What you want to be known for, and the films that show it'],['Reels','Filmed where you work and live'],['One look','The same color and type in every video'],['Photos','Portraits for your profile and posts']],
+ work:[],pics:[],
+ qa:[['I am not comfortable on camera. Can we still do it?','Yes. In the films with Awais, he never talks to the camera. I tell you where to stand and what to do.'],['Do we need a studio?','No. The films with Awais were shot outside in the city and at a desk.'],['Can we do this every month?','Yes. <a href="#monthly">See the monthly plans</a>']]}];

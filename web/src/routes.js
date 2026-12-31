@@ -1,6 +1,6 @@
 /* page keys inside the code (work-raccoon-restaurant) and the real addresses people see (/work/raccoon-restaurant) */
 import{projects as P}from'./data.js';import{SERVICES as SV}from'./services.js';
-const SLUG={food:'restaurant-videos',music:'music-videos',homes:'real-estate-videos',fashion:'fashion-films',events:'event-films'};
+const SLUG={food:'restaurant-videos',music:'music-videos',homes:'real-estate-videos',fashion:'fashion-films',events:'event-films',brand:'personal-branding'};
 const PLAIN=['work','photos','services','monthly','restaurants','about','contact'];
 const split=k=>{const a=k.split('-')[0];return[a,k.slice(a.length+1)]};
 export const url=k=>{const[a,b]=split(k);if(!a||a==='home')return'/';if(!b)return'/'+a;if(a==='work')return P.some(p=>p.slug===b)?'/work/'+b:'/work?type='+b;if(a==='photos')return b==='fashion'?'/photos':'/photos?type='+b;if(a==='services')return'/services/'+SLUG[b];if(a==='contact')return'/contact?for='+b;return'/'+a};
